@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/icono-a1.png" type="image/png">
+<link rel="manifest" href="/inmobiliarias/manifest.webmanifest">
+<meta name="theme-color" content="#8A2BE2">
+<link rel="apple-touch-icon" href="/inmobiliarias/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="A1 Alquileres">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Cargá un alquiler para cotizar | A1 Broker de Seguros</title>
 <meta name="description" content="Inmobiliarias: cargá los datos de un alquiler en 3 minutos y A1 Broker te cotiza caución, incendio con RC linderos y RC del propietario.">
 <meta name="robots" content="noindex, follow">
@@ -139,6 +146,17 @@ textarea{min-height:76px;resize:vertical}
 .mas{margin-top:10px;border:2px dashed #cdb8f0;background:#fff;color:var(--violeta);font:700 14px Montserrat,sans-serif;border-radius:12px;padding:10px 14px;cursor:pointer}
 .aviso{display:none;margin-top:12px;border-radius:14px;padding:12px 14px;background:#fff7ed;color:#9a3412;font-size:14px;font-weight:600}
 .aviso.on{display:block}
+.instalar{display:none;align-items:center;gap:12px;background:#fff;border:2px solid var(--lila);border-radius:18px;padding:12px 14px;margin:0 0 14px;box-shadow:var(--sombra)}
+.instalar.on{display:flex}
+.instalar img{width:46px;height:46px;border-radius:12px;flex:0 0 auto;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.instalar div{flex:1;font-size:13px;color:var(--gris);line-height:1.35}
+.instalar b{display:block;color:var(--tinta);font-size:14.5px}
+.instalar button{border:0;border-radius:12px;padding:11px 14px;font:800 14px Montserrat,sans-serif;color:#fff;background:linear-gradient(90deg,var(--violeta),var(--fucsia));cursor:pointer;flex:0 0 auto}
+.instalar .x{background:none;color:var(--gris);padding:6px;font-size:18px}
+.pasos-ios{display:none;margin:-6px 0 14px;background:var(--lila);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#4c1d95}
+.pasos-ios.on{display:block}
+.pasos-ios ol{margin:6px 0 0;padding-left:20px}
+@media (display-mode: standalone){.hero{padding-top:0}.hero .pill,.hero .chips,.top a.wa{display:none}}
 footer{text-align:center;color:var(--gris);font-size:12.5px;padding:26px 16px 30px;line-height:1.6}
 footer img{height:28px;vertical-align:middle;margin-right:6px}
 </style>
@@ -158,6 +176,13 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
 </section>
 
 <main>
+  <div class="instalar" id="instalar">
+    <img src="/inmobiliarias/app-192.png" alt="" width="46" height="46">
+    <div><b>Instalá la app de A1</b>Tenela en tu celular o PC con su ícono y cargá alquileres en un toque.</div>
+    <button type="button" id="btn-instalar">Instalar</button>
+    <button type="button" class="x" id="cerrar-instalar" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="pasos-ios" id="pasos-ios"></div>
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="tab-carga" aria-selected="true">📝 Cargar un alquiler</button>
     <button type="button" role="tab" id="tab-alia" aria-selected="false">🤝 Sumarme como aliada</button>
@@ -171,9 +196,9 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
       <input type="hidden" name="Datos faltantes" id="faltan">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
-      <h2 class="sec"><i>1</i>Inmobiliaria</h2>
+      <h2 class="sec"><i>1</i>Inmobiliaria aliada</h2>
       <div class="g2">
-        <div><label for="inmo">¿Qué inmobiliaria lo trae?</label><input id="inmo" name="Inmobiliaria" autocomplete="organization"></div>
+        <div><label for="inmo">Nombre de la inmobiliaria</label><input id="inmo" name="Inmobiliaria" autocomplete="organization"></div>
         <div><label for="inmo_cel">WhatsApp de contacto</label><input id="inmo_cel" name="WhatsApp inmobiliaria" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 2345-6789"></div>
       </div>
 
@@ -382,6 +407,26 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
   });
 
   if (location.hash === '#enviado') { f.hidden = true; $('listo').classList.add('on'); }
+
+  // ---- App instalable (ícono en el celular y en la PC) ----
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/inmobiliarias/sw.js', { scope: '/inmobiliarias/' }).catch(() => {});
+  const instalada = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (ua.includes('Mac') && 'ontouchend' in document);
+  let pedido = null;
+  const cerrada = () => { try { return localStorage.getItem('a1_app_cerrada') === '1'; } catch (e) { return false; } };
+  if (instalada) evento('app_abierta');
+  else if (!cerrada()) $('instalar').classList.add('on');
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedido = e; });
+  window.addEventListener('appinstalled', () => { $('instalar').classList.remove('on'); $('pasos-ios').classList.remove('on'); evento('app_instalada'); });
+  $('btn-instalar').addEventListener('click', async () => {
+    if (pedido) { pedido.prompt(); const r = await pedido.userChoice; pedido = null; if (r.outcome === 'accepted') $('instalar').classList.remove('on'); return; }
+    const p = $('pasos-ios');
+    p.innerHTML = ios
+      ? '<b>En iPhone (Safari):</b><ol><li>Tocá el botón <b>Compartir</b> (cuadrado con flecha ↑).</li><li>Elegí <b>«Agregar a inicio»</b>.</li><li>Tocá <b>Agregar</b>. Te queda el ícono de A1.</li></ol>'
+      : '<b>Para instalarla:</b><ol><li>En el celular (Chrome): menú <b>⋮</b> → <b>«Instalar app»</b> o «Agregar a la pantalla principal».</li><li>En la PC (Chrome o Edge): ícono de instalar <b>⊕</b> a la derecha de la barra de direcciones, o menú ⋮ → «Instalar A1 Broker».</li></ol>';
+    p.classList.toggle('on');
+  });
+  $('cerrar-instalar').addEventListener('click', () => { $('instalar').classList.remove('on'); $('pasos-ios').classList.remove('on'); try { localStorage.setItem('a1_app_cerrada', '1'); } catch (e) {} });
   // ---- Pestañas y alta de inmobiliaria aliada ----
   function modo(m) {
     const alia = m === 'alia';
