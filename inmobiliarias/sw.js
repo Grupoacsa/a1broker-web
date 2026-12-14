@@ -1,6 +1,6 @@
 /* App de A1 Broker para inmobiliarias: guarda la página para que abra rápido.
    Siempre busca la versión nueva en internet; si no hay conexión, usa la guardada. */
-const CACHE = 'a1-inmo-v1';
+const CACHE = 'a1-inmo-v2';
 const BASE = ['/inmobiliarias/', '/assets/logo-a1-color.png', '/icono-a1.png', '/inmobiliarias/app-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

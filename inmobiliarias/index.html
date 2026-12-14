@@ -9,9 +9,9 @@
 <link rel="apple-touch-icon" href="/inmobiliarias/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="A1 Alquileres">
+<meta name="apple-mobile-web-app-title" content="IA Inmobiliaria Aliada">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Cargá un alquiler para cotizar | A1 Broker de Seguros</title>
+<title>IA Inmobiliaria Aliada | A1 Broker de Seguros</title>
 <meta name="description" content="Inmobiliarias: cargá los datos de un alquiler en 3 minutos y A1 Broker te cotiza caución, incendio con RC linderos y RC del propietario.">
 <meta name="robots" content="noindex, follow">
 <meta property="og:title" content="Cargá un alquiler para cotizar | A1 Broker">
@@ -199,7 +199,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
 <main>
   <div class="instalar" id="instalar">
     <img src="/inmobiliarias/app-192.png" alt="" width="46" height="46">
-    <div><b>Instalá la app de A1</b>Tenela en tu celular o PC con su ícono y cargá alquileres en un toque.</div>
+    <div><b>Instalá la app IA · Inmobiliaria Aliada</b>Tenela en tu celular o PC con su ícono y cargá alquileres en un toque.</div>
     <button type="button" id="btn-instalar">Instalar</button>
     <button type="button" class="x" id="cerrar-instalar" aria-label="Cerrar">✕</button>
   </div>
@@ -465,13 +465,13 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
     if (pedido) { pedido.prompt(); const r = await pedido.userChoice; pedido = null; if (r.outcome === 'accepted') $('instalar').classList.remove('on'); return; }
     const p = $('pasos-ios');
     p.innerHTML = ios
-      ? '<b>En iPhone (Safari):</b><ol><li>Tocá el botón <b>Compartir</b> (cuadrado con flecha ↑).</li><li>Elegí <b>«Agregar a inicio»</b>.</li><li>Tocá <b>Agregar</b>. Te queda el ícono de A1.</li></ol>'
-      : '<b>Para instalarla:</b><ol><li>En el celular (Chrome): menú <b>⋮</b> → <b>«Instalar app»</b> o «Agregar a la pantalla principal».</li><li>En la PC (Chrome o Edge): ícono de instalar <b>⊕</b> a la derecha de la barra de direcciones, o menú ⋮ → «Instalar A1 Broker».</li></ol>';
+      ? '<b>En iPhone (Safari):</b><ol><li>Tocá el botón <b>Compartir</b> (cuadrado con flecha ↑).</li><li>Elegí <b>«Agregar a inicio»</b>.</li><li>Tocá <b>Agregar</b>. Te queda el ícono de IA Inmobiliaria Aliada.</li></ol>'
+      : '<b>Para instalarla:</b><ol><li>En el celular (Chrome): menú <b>⋮</b> → <b>«Instalar app»</b> o «Agregar a la pantalla principal».</li><li>En la PC (Chrome o Edge): ícono de instalar <b>⊕</b> a la derecha de la barra de direcciones, o menú ⋮ → «Instalar IA Inmobiliaria Aliada».</li></ol>';
     p.classList.toggle('on');
   });
   $('cerrar-instalar').addEventListener('click', () => { $('instalar').classList.remove('on'); $('pasos-ios').classList.remove('on'); try { localStorage.setItem('a1_app_cerrada', '1'); } catch (e) {} });
   // ---- Inmobiliarias aliadas: N.º, equipo y envío al Drive de A1 ----
-  const SCRIPT_URL = '';   // URL /exec del Google Apps Script (ver a1-inmobiliarias-apps-script.gs)
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxDCsmAwlvfjVqtpthHW6uJMp7x5IAcq4Wu1IMymcJ2xeFEpqdnXb5Q4R6dMQx9M6Pc/exec';   // URL /exec del Google Apps Script (ver a1-inmobiliarias-apps-script.gs)
   const APP = !!SCRIPT_URL;
   const CLAVE_EQUIPO = 'a1_equipo';
   const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE_EQUIPO) || 'null'); } catch (e) { return null; } };
