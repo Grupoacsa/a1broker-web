@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/icono-a1.png" type="image/png">
+<title>Cargá un alquiler para cotizar | A1 Broker de Seguros</title>
+<meta name="description" content="Inmobiliarias: cargá los datos de un alquiler en 3 minutos y A1 Broker te cotiza caución, incendio con RC linderos y RC del propietario.">
+<meta name="robots" content="noindex, follow">
+<meta property="og:title" content="Cargá un alquiler para cotizar | A1 Broker">
+<meta property="og:description" content="Caución, incendio + RC linderos y RC del propietario. Cargás los datos desde el celular y te respondemos por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://a1broker.com.ar/inmobiliarias/">
+<meta property="og:image" content="https://a1broker.com.ar/og-image.jpg">
+<link rel="canonical" href="https://a1broker.com.ar/inmobiliarias/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violeta:#8A2BE2; --fucsia:#FF1493; --turquesa:#00CED1; --tinta:#1b1530; --gris:#5f5a72;
+  --linea:#e6e0f2; --fondo:#faf7ff; --lila:#f3ecff; --rosa:#fff0f7; --verde:#16a34a; --rojo:#dc2626;
+  --sombra:0 14px 40px rgba(138,43,226,.12);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font:16px/1.55 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tinta);background:var(--fondo);min-height:100vh}
+a{color:var(--violeta)}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:860px;margin:0 auto;padding:14px 16px}
+.top img{height:40px;width:auto;display:block}
+.top a.wa{font-size:13px;font-weight:700;text-decoration:none;color:var(--violeta);border:2px solid var(--lila);padding:7px 12px;border-radius:999px;background:#fff}
+
+.hero{position:relative;overflow:hidden;max-width:860px;margin:0 auto;padding:8px 16px 26px;text-align:center}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(50px);z-index:0;opacity:.35}
+.hero::before{width:260px;height:260px;background:var(--fucsia);top:-90px;left:-70px}
+.hero::after{width:240px;height:240px;background:var(--turquesa);top:-40px;right:-80px}
+.hero>*{position:relative;z-index:1}
+.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,var(--violeta),var(--fucsia));padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(26px,6vw,40px);line-height:1.12;margin:12px 0 8px;font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,var(--violeta),var(--fucsia));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 auto;max-width:540px;color:var(--gris)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.chips span{font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--linea)}
+
+main{max-width:720px;margin:0 auto;padding:0 12px 40px}
+.card{background:#fff;border-radius:22px;box-shadow:var(--sombra);overflow:hidden}
+.progreso{padding:16px 20px 0}
+.progreso .barra{height:8px;border-radius:99px;background:var(--lila);overflow:hidden}
+.progreso .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violeta),var(--fucsia),var(--turquesa));border-radius:99px;transition:width .35s}
+.progreso small{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;font-weight:700;color:var(--gris)}
+.cuerpo{padding:8px 20px 22px}
+.paso{display:none;animation:entra .3s ease}
+.paso.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.paso h2{font-size:21px;margin:12px 0 4px;font-weight:800}
+.paso .ayuda{margin:0 0 6px;color:var(--gris);font-size:14px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+label .op{font-weight:500;color:var(--gris)}
+input,select,textarea{width:100%;padding:13px 12px;border:2px solid var(--linea);border-radius:12px;font:inherit;font-size:16px;color:var(--tinta);background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--violeta);box-shadow:0 0 0 4px rgba(138,43,226,.12)}
+textarea{min-height:76px;resize:vertical}
+.mal{border-color:var(--rojo)!important}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:560px){.g2{grid-template-columns:1fr}}
+
+.opciones{display:grid;gap:10px;margin-top:12px}
+.op-card{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--linea);border-radius:16px;padding:14px;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;margin:0;font-weight:500}
+.op-card:hover{transform:translateY(-1px)}
+.op-card input{width:22px;height:22px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--violeta)}
+.op-card b{display:block;font-size:15.5px}
+.op-card span{display:block;font-size:13px;color:var(--gris);margin-top:2px}
+.op-card:has(input:checked){border-color:var(--violeta);background:var(--lila)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{margin:0;font-weight:600;font-size:14px;border:2px solid var(--linea);border-radius:999px;padding:9px 14px;cursor:pointer;background:#fff}
+.seg input{position:absolute;opacity:0;pointer-events:none;width:1px}
+.seg label:has(input:checked){border-color:var(--fucsia);background:var(--rosa);color:#b3006b}
+
+.medidor{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;display:none}
+.medidor.ok{display:block;background:#ecfdf3;color:#166534}
+.medidor.no{display:block;background:#fff7ed;color:#9a3412}
+.bloque-aval{display:none;margin-top:6px;border-left:4px solid var(--fucsia);padding-left:12px}
+.bloque-aval.on{display:block}
+.nota{background:var(--lila);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#4c1d95;margin-top:14px}
+
+.resumen{border:2px solid var(--linea);border-radius:16px;padding:6px 14px;margin-top:12px;font-size:14px}
+.resumen h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--violeta);margin:12px 0 4px}
+.resumen dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 8px}
+.resumen dt{color:var(--gris)}
+.resumen dd{margin:0;font-weight:600;word-break:break-word}
+.resumen button{font:700 12px Montserrat,sans-serif;color:var(--violeta);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.acepto{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:500;margin:16px 0 0;line-height:1.45}
+.acepto input{width:20px;height:20px;padding:0;flex:0 0 auto;margin-top:1px;accent-color:var(--violeta)}
+.legal{font-size:11px;color:var(--gris);margin:10px 0 0;line-height:1.45}
+
+.nav{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;border:0;border-radius:14px;padding:15px 16px;font:800 16px Montserrat,sans-serif;cursor:pointer;text-decoration:none;text-align:center;display:inline-block}
+.btn.sig{background:linear-gradient(90deg,var(--violeta),var(--fucsia));color:#fff;box-shadow:0 10px 24px rgba(255,20,147,.28)}
+.btn.ant{flex:0 0 auto;background:#fff;color:var(--violeta);border:2px solid var(--linea)}
+.btn:disabled{opacity:.6;cursor:wait}
+.error{color:var(--rojo);font-size:14px;font-weight:600;margin-top:12px;display:none}
+.error.on{display:block}
+
+.listo{display:none;text-align:center;padding:30px 20px 28px}
+.listo.on{display:block;animation:entra .35s ease}
+.tick{width:76px;height:76px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:38px;color:#fff;background:linear-gradient(135deg,var(--turquesa),var(--violeta));box-shadow:0 12px 28px rgba(138,43,226,.3)}
+.listo h2{margin:0 0 8px;font-size:24px}
+.listo p{margin:0 auto;max-width:440px;color:var(--gris)}
+.listo .acciones{display:grid;gap:10px;max-width:360px;margin:22px auto 0}
+.btn.wa{background:linear-gradient(90deg,#22c55e,#10b981);color:#fff;box-shadow:0 10px 22px rgba(16,185,129,.3)}
+
+.como{max-width:720px;margin:22px auto 0;padding:0 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.como div{background:#fff;border-radius:16px;padding:14px;border:1px solid var(--linea);font-size:13px;color:var(--gris)}
+.como b{display:block;color:var(--tinta);font-size:14px;margin-bottom:2px}
+.como i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;margin-bottom:6px}
+@media (max-width:560px){.como{grid-template-columns:1fr}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--lila);padding:6px;border-radius:16px;margin:0 0 14px}
+.tabs button{border:0;border-radius:12px;padding:12px 8px;font:800 14px Montserrat,sans-serif;color:var(--violeta);background:transparent;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--tinta);box-shadow:0 4px 14px rgba(138,43,226,.15)}
+.modo{display:none}.modo.on{display:block}
+#alia{padding:20px 20px 22px}
+footer{text-align:center;color:var(--gris);font-size:12.5px;padding:26px 16px 30px;line-height:1.6}
+footer img{height:28px;vertical-align:middle;margin-right:6px}
+</style>
+<script src="/medicion.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a href="/" aria-label="A1 Broker, ir al inicio"><img src="/assets/logo-a1-color.png" alt="A1 Broker" width="165" height="40"></a>
+  <a class="wa" href="https://wa.me/5491133258129" target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<section class="hero">
+  <span class="pill">Para inmobiliarias</span>
+  <h1>Cargá el alquiler y <span>te lo cotizamos</span></h1>
+  <p>Completás los datos desde el celular en 3 minutos. Te respondemos por WhatsApp con la cotización.</p>
+  <div class="chips"><span>🔐 Caución</span><span>🔥 Incendio + RC linderos</span><span>🏠 RC del propietario</span></div>
+</section>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-carga" aria-selected="true">📝 Cargar un alquiler</button>
+    <button type="button" role="tab" id="tab-alia" aria-selected="false">🤝 Sumarme como aliada</button>
+  </div>
+  <div class="card modo on" id="modo-carga">
+    <div class="progreso" id="progreso">
+      <div class="barra"><i id="barra"></i></div>
+      <small><span id="paso-nombre">Tu inmobiliaria</span><span id="paso-num">Paso 1 de 7</span></small>
+    </div>
+
+    <form id="f" class="cuerpo" novalidate autocomplete="on">
+      <!-- 1. Inmobiliaria -->
+      <section class="paso on" data-nombre="Tu inmobiliaria">
+        <h2>¿Quién carga el alquiler?</h2>
+        <p class="ayuda">Lo guardamos en este celular para que la próxima vez no lo tengas que escribir.</p>
+        <label for="inmo">Inmobiliaria</label>
+        <input id="inmo" name="Inmobiliaria" required autocomplete="organization">
+        <div class="g2">
+          <div><label for="inmo_quien">Tu nombre</label><input id="inmo_quien" name="Cargado por" required autocomplete="name"></div>
+          <div><label for="inmo_cel">Tu WhatsApp</label><input id="inmo_cel" name="WhatsApp inmobiliaria" type="tel" inputmode="tel" required autocomplete="tel" placeholder="11 2345-6789"></div>
+        </div>
+        <label for="inmo_mail">Mail <span class="op">(para mandarte la cotización)</span></label>
+        <input id="inmo_mail" name="Mail inmobiliaria" type="email" required autocomplete="email">
+      </section>
+
+      <!-- 2. Coberturas -->
+      <section class="paso" data-nombre="Coberturas">
+        <h2>¿Qué necesitás cotizar?</h2>
+        <p class="ayuda">Podés marcar más de una.</p>
+        <div class="opciones" id="coberturas">
+          <label class="op-card"><input type="checkbox" name="cob" value="Caución"><div><b>Caución de alquiler</b><span>Reemplaza al garante propietario. La contrata el inquilino.</span></div></label>
+          <label class="op-card"><input type="checkbox" name="cob" value="Incendio + RC linderos"><div><b>Incendio + RC linderos</b><span>La contrata el inquilino, a favor del propietario.</span></div></label>
+          <label class="op-card"><input type="checkbox" name="cob" value="RC del propietario"><div><b>RC del propietario</b><span>La contrata el dueño. Lo protege frente a terceros, incluido el inquilino.</span></div></label>
+        </div>
+      </section>
+
+      <!-- 3. Contrato -->
+      <section class="paso" data-nombre="Contrato">
+        <h2>El contrato</h2>
+        <p class="ayuda">Si no tenés algún dato todavía, dejalo vacío.</p>
+        <label>¿Hay borrador de contrato?</label>
+        <div class="seg">
+          <label><input type="radio" name="Borrador de contrato" value="Sí, lo mando por WhatsApp">Sí, lo mando</label>
+          <label><input type="radio" name="Borrador de contrato" value="Todavía no">Todavía no</label>
+        </div>
+        <div class="g2">
+          <div><label for="c_inicio">Inicio <span class="op">(aprox.)</span></label><input id="c_inicio" name="Inicio del contrato" type="date"></div>
+          <div><label for="c_plazo">Plazo</label>
+            <select id="c_plazo" name="Plazo"><option value="">Elegí</option><option>24 meses</option><option>36 meses</option><option>Otro</option></select></div>
+        </div>
+        <div class="g2">
+          <div><label for="c_valor">Alquiler inicial (por mes)</label><input id="c_valor" name="Alquiler inicial" class="plata" inputmode="numeric" required placeholder="$ 0"></div>
+          <div><label for="c_actual">Valor actual <span class="op">(si es renovación)</span></label><input id="c_actual" name="Valor actual" class="plata" inputmode="numeric" placeholder="$ 0"></div>
+        </div>
+        <div class="g2">
+          <div><label for="c_ajuste">¿Cómo se actualiza?</label>
+            <select id="c_ajuste" name="Actualización"><option value="">Elegí</option><option>IPC</option><option>ICL</option><option>Casa Propia</option><option>Porcentaje fijo</option><option>Otro</option></select></div>
+          <div><label for="c_cada">¿Cada cuánto?</label>
+            <select id="c_cada" name="Frecuencia de ajuste"><option value="">Elegí</option><option>Mensual</option><option>Trimestral</option><option>Cuatrimestral</option><option>Semestral</option><option>Anual</option></select></div>
+        </div>
+        <label>¿Qué incluye el contrato además del alquiler?</label>
+        <div class="seg">
+          <label><input type="checkbox" name="incluye" value="Expensas">Expensas</label>
+          <label><input type="checkbox" name="incluye" value="ABL / impuestos">ABL / impuestos</label>
+          <label><input type="checkbox" name="incluye" value="Servicios">Servicios</label>
+          <label><input type="checkbox" name="incluye" value="Nada más">Nada más</label>
+        </div>
+        <div class="g2">
+          <div><label for="c_expensas">Expensas por mes <span class="op">(si hay)</span></label><input id="c_expensas" name="Expensas por mes" class="plata" inputmode="numeric" placeholder="$ 0"></div>
+        </div>
+      </section>
+
+      <!-- 4. Inmueble -->
+      <section class="paso" data-nombre="Inmueble">
+        <h2>El inmueble</h2>
+        <label for="i_dir">Dirección</label>
+        <input id="i_dir" name="Dirección" required placeholder="Calle, número, piso y depto">
+        <div class="g2">
+          <div><label for="i_loc">Localidad</label><input id="i_loc" name="Localidad" required list="localidades"></div>
+          <div><label for="i_tipo">Tipo</label>
+            <select id="i_tipo" name="Tipo de inmueble" required><option value="">Elegí</option><option>Departamento</option><option>Casa</option><option>PH</option><option>Local</option><option>Oficina</option><option>Galpón / depósito</option><option>Otro</option></select></div>
+        </div>
+        <datalist id="localidades"><option>Ituzaingó</option><option>Castelar</option><option>Morón</option><option>Haedo</option><option>El Palomar</option><option>Hurlingham</option><option>Padua</option><option>Merlo</option><option>Moreno</option><option>Ramos Mejía</option><option>Villa Udaondo</option></datalist>
+        <label>Destino</label>
+        <div class="seg">
+          <label><input type="radio" name="Destino" value="Vivienda" checked>Vivienda</label>
+          <label><input type="radio" name="Destino" value="Comercio">Comercio</label>
+          <label><input type="radio" name="Destino" value="Oficina / profesional">Oficina / profesional</label>
+        </div>
+        <div class="g2">
+          <div><label for="i_m2">Superficie cubierta <span class="op">(m²)</span></label><input id="i_m2" name="Superficie m2" inputmode="numeric" placeholder="Ej.: 55"></div>
+          <div><label for="i_rubro">Rubro <span class="op">(si es comercio)</span></label><input id="i_rubro" name="Rubro comercio"></div>
+        </div>
+      </section>
+
+      <!-- 5. Inquilino -->
+      <section class="paso" data-nombre="Inquilino" data-si="inquilino">
+        <h2>El inquilino</h2>
+        <div class="g2">
+          <div><label for="q_nom">Nombre y apellido / razón social</label><input id="q_nom" name="Inquilino" required></div>
+          <div><label for="q_doc">DNI o CUIT</label><input id="q_doc" name="DNI/CUIT inquilino" inputmode="numeric" required></div>
+        </div>
+        <div class="g2">
+          <div><label for="q_cel">Celular <span class="op">(opcional)</span></label><input id="q_cel" name="Celular inquilino" type="tel" inputmode="tel"></div>
+          <div><label for="q_mail">Mail <span class="op">(opcional)</span></label><input id="q_mail" name="Mail inquilino" type="email"></div>
+        </div>
+        <div data-si="caucion">
+          <div class="g2">
+            <div><label for="q_ing">Ingresos justificados por mes</label><input id="q_ing" name="Ingresos inquilino" class="plata" inputmode="numeric" required placeholder="$ 0"></div>
+            <div><label for="q_tipo">¿De dónde vienen?</label>
+              <select id="q_tipo" name="Tipo de ingreso" required><option value="">Elegí</option><option>Relación de dependencia</option><option>Monotributo</option><option>Autónomo / responsable inscripto</option><option>Jubilación</option><option>Varios</option></select></div>
+          </div>
+          <div id="medidor" class="medidor" role="status"></div>
+          <div id="aval" class="bloque-aval">
+            <label for="a_cant">¿Cuántos avalistas tiene?</label>
+            <select id="a_cant" name="Avalistas"><option value="">Elegí</option><option>Ninguno todavía</option><option>1</option><option>2</option><option>3 o más</option></select>
+            <label for="a_ing">Ingresos justificados de los avalistas <span class="op">(suma, por mes)</span></label>
+            <input id="a_ing" name="Ingresos avalistas" class="plata" inputmode="numeric" placeholder="$ 0">
+          </div>
+          <div class="nota">Para la caución: el alquiler no puede superar el <b>30 % de los ingresos</b> justificados. Si no alcanza, se suman avalistas con ingresos comprobables.</div>
+        </div>
+      </section>
+
+      <!-- 6. Propietario -->
+      <section class="paso" data-nombre="Propietario">
+        <h2>El propietario</h2>
+        <div class="g2">
+          <div><label for="p_nom">Nombre y apellido / razón social</label><input id="p_nom" name="Propietario" required></div>
+          <div><label for="p_doc">DNI o CUIT <span class="op">(opcional)</span></label><input id="p_doc" name="DNI/CUIT propietario" inputmode="numeric"></div>
+        </div>
+        <div class="g2">
+          <div><label for="p_cel">Celular <span class="op">(opcional)</span></label><input id="p_cel" name="Celular propietario" type="tel" inputmode="tel"></div>
+          <div><label for="p_mail">Mail <span class="op">(opcional)</span></label><input id="p_mail" name="Mail propietario" type="email"></div>
+        </div>
+        <div data-si="rc">
+          <label for="p_otros">¿Cuántos inmuebles más tiene en alquiler?</label>
+          <select id="p_otros" name="Otros inmuebles del propietario"><option value="">Elegí</option><option>Ninguno</option><option>1</option><option>2 a 4</option><option>5 o más</option></select>
+          <div class="nota">Si tiene varios inmuebles en alquiler, la RC del propietario tiene descuento por cantidad de ubicaciones.</div>
+        </div>
+        <label for="obs">Algo más que tengamos que saber <span class="op">(opcional)</span></label>
+        <textarea id="obs" name="Observaciones" placeholder="Fecha en que lo necesitás, dudas, etc."></textarea>
+      </section>
+
+      <!-- 7. Revisar -->
+      <section class="paso" data-nombre="Revisar y enviar">
+        <h2>Revisá y enviá</h2>
+        <p class="ayuda">Tocá «Corregir» si algo no está bien.</p>
+        <div class="resumen" id="resumen"></div>
+        <label class="acepto"><input type="checkbox" id="acepto" required> <span>Tengo autorización del inquilino y del propietario para compartir estos datos con A1 Broker con el fin de cotizar seguros.</span></label>
+        <p class="legal">El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley N° 25.326. La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+      </section>
+
+      <p class="error" id="error" role="alert"></p>
+      <div class="nav">
+        <button type="button" class="btn ant" id="ant" hidden>Atrás</button>
+        <button type="button" class="btn sig" id="sig">Siguiente</button>
+      </div>
+    </form>
+
+    <div class="listo" id="listo">
+      <div class="tick">✓</div>
+      <h2>¡Listo, lo recibimos!</h2>
+      <p>Te respondemos por WhatsApp con la cotización. Si tenés el borrador del contrato o los recibos de sueldo, mandalos por WhatsApp así lo agilizamos.</p>
+      <div class="acciones">
+        <a class="btn wa" id="btn-wa" href="https://wa.me/5491133258129" target="_blank" rel="noopener">Mandar borrador por WhatsApp</a>
+        <button type="button" class="btn ant" id="otro">Cargar otro alquiler</button>
+      </div>
+    </div>
+  </div>
+  <div class="card modo" id="modo-alia">
+    <form id="alia" novalidate autocomplete="on">
+      <h2 style="font-size:21px;margin:0 0 4px">Sumá tu inmobiliaria a A1</h2>
+      <p class="ayuda" style="margin:0;color:var(--gris);font-size:14px">Te llamamos, te contamos cómo trabajamos y capacitamos a tu equipo en caución, incendio y RC. Sin compromiso.</p>
+      <label for="al_inmo">Inmobiliaria</label><input id="al_inmo" name="Inmobiliaria" required autocomplete="organization">
+      <div class="g2">
+        <div><label for="al_quien">Responsable</label><input id="al_quien" name="Responsable" required autocomplete="name"></div>
+        <div><label for="al_cel">WhatsApp</label><input id="al_cel" name="WhatsApp" type="tel" inputmode="tel" required autocomplete="tel" placeholder="11 2345-6789"></div>
+      </div>
+      <div class="g2">
+        <div><label for="al_mail">Mail</label><input id="al_mail" name="Mail" type="email" required autocomplete="email"></div>
+        <div><label for="al_loc">Localidad</label><input id="al_loc" name="Localidad" required list="localidades"></div>
+      </div>
+      <label for="al_cant">¿Cuántos alquileres cierran por mes, más o menos?</label>
+      <select id="al_cant" name="Alquileres por mes"><option value="">Elegí</option><option>1 a 3</option><option>4 a 10</option><option>11 a 25</option><option>Más de 25</option></select>
+      <label>¿Qué garantías aceptan hoy?</label>
+      <div class="seg">
+        <label><input type="checkbox" name="Garantías hoy" value="Garantía propietaria">Garantía propietaria</label>
+        <label><input type="checkbox" name="Garantías hoy" value="Recibo de sueldo">Recibo de sueldo</label>
+        <label><input type="checkbox" name="Garantías hoy" value="Fondo / empresa de garantía">Fondo de garantía</label>
+        <label><input type="checkbox" name="Garantías hoy" value="Seguro de caución">Seguro de caución</label>
+      </div>
+      <label>¿Qué te interesa?</label>
+      <div class="seg">
+        <label><input type="checkbox" name="Interés" value="Caución">Caución</label>
+        <label><input type="checkbox" name="Interés" value="Incendio + RC linderos">Incendio + RC linderos</label>
+        <label><input type="checkbox" name="Interés" value="RC del propietario">RC del propietario</label>
+        <label><input type="checkbox" name="Interés" value="Capacitación al equipo">Capacitación al equipo</label>
+      </div>
+      <label for="al_hora">¿Cuándo te llamamos?</label>
+      <select id="al_hora" name="Horario de llamado"><option>Cuando puedan</option><option>Mañana (9 a 13)</option><option>Tarde (14 a 18)</option></select>
+      <label class="acepto"><input type="checkbox" id="al_acepto" required> <span>Acepto que A1 Broker use estos datos para contactarme.</span></label>
+      <p class="legal">El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley N° 25.326. La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+      <p class="error" id="al_error" role="alert"></p>
+      <div class="nav"><button type="submit" class="btn sig" id="al_btn">Quiero sumarme</button></div>
+    </form>
+    <div class="listo" id="al_listo">
+      <div class="tick">✓</div>
+      <h2>¡Gracias! Te llamamos pronto</h2>
+      <p>Mientras tanto, ya podés cargar tu primer alquiler para cotizar.</p>
+      <div class="acciones"><button type="button" class="btn sig" id="al_ir">Cargar un alquiler</button></div>
+    </div>
+  </div>
+</main>
+
+<section class="como" aria-label="Cómo funciona">
+  <div><i style="background:var(--violeta)">1</i><b>Cargás</b>Los datos del alquiler, desde el celular.</div>
+  <div><i style="background:var(--fucsia)">2</i><b>Cotizamos</b>Comparamos aseguradoras controladas por la SSN.</div>
+  <div><i style="background:var(--turquesa)">3</i><b>Te respondemos</b>Por WhatsApp, con la propuesta lista para el cliente.</div>
+</section>
+
+<footer>
+  <img src="/icono-a1.png" alt="" width="28" height="28">A1 Broker de Seguros · Ituzaingó y zona oeste<br>
+  <a href="https://wa.me/5491133258129" target="_blank" rel="noopener">WhatsApp 11 3325-8129</a> · <a href="mailto:comercial@a1broker.com.ar">comercial@a1broker.com.ar</a><br>
+  N.º de inscripción en la SSN: 84872 · <a href="/privacidad/">Privacidad</a>
+</footer>
+
+<script>
+(function () {
+  const WHATSAPP = '5491133258129';
+  const AVISO_MAIL = 'comercial@a1broker.com.ar';
+  const CLAVE_INMO = 'a1_inmobiliaria';
+  const CLAVE_BORRADOR = 'a1_alquiler_borrador';
+  const $ = (id) => document.getElementById(id);
+  const f = $('f');
+  const pasos = [...f.querySelectorAll('.paso')];
+  let actual = 0, empezo = false;
+
+  const evento = (n, p) => { try { window.gtag && gtag('event', n, Object.assign({ ubicacion: location.pathname }, p || {})); } catch (e) {} };
+  const num = (v) => Number(String(v || '').replace(/\D/g, '')) || 0;
+  const pesos = (n) => '$ ' + n.toLocaleString('es-AR');
+
+  // Formato de plata mientras escribe
+  f.querySelectorAll('.plata').forEach((el) => el.addEventListener('input', () => {
+    const n = num(el.value); el.value = n ? pesos(n) : '';
+  }));
+
+  const coberturas = () => [...f.querySelectorAll('input[name="cob"]:checked')].map((c) => c.value);
+  const tiene = (c) => coberturas().includes(c);
+
+  // Mostrar u ocultar partes según las coberturas
+  function aplicarCondiciones() {
+    const caucion = tiene('Caución'), incendio = tiene('Incendio + RC linderos'), rc = tiene('RC del propietario');
+    f.querySelectorAll('[data-si="caucion"]').forEach((el) => el.hidden = !caucion);
+    f.querySelectorAll('[data-si="rc"]').forEach((el) => el.hidden = !rc);
+    pasos[4].dataset.saltar = (coberturas().length && !caucion && !incendio) ? '1' : '';
+  }
+
+  // Medidor 30 %
+  function medir() {
+    const alq = num($('c_valor').value) + num($('c_expensas').value) * (f.querySelector('input[value="Expensas"]').checked ? 1 : 0);
+    const ing = num($('q_ing').value), m = $('medidor'), aval = $('aval');
+    if (!alq || !ing) { m.className = 'medidor'; aval.classList.remove('on'); return; }
+    const pct = Math.round(alq / ing * 100);
+    if (pct <= 30) { m.className = 'medidor ok'; m.textContent = `✓ El alquiler es el ${pct} % de los ingresos. Entra sin avalistas.`; aval.classList.remove('on'); }
+    else { m.className = 'medidor no'; m.textContent = `El alquiler es el ${pct} % de los ingresos (máximo 30 %). Necesita ingresos de ${pesos(Math.ceil(alq / 0.3))} o sumar avalistas.`; aval.classList.add('on'); }
+  }
+
+  function visibles(paso) {
+    return [...paso.querySelectorAll('input,select,textarea')].filter((el) => !el.closest('[hidden]') && el.offsetParent !== null || (el.type === 'radio' || el.type === 'checkbox') && !el.closest('[hidden]'));
+  }
+
+  function validar(i) {
+    const p = pasos[i]; let ok = true, msj = '';
+    p.querySelectorAll('.mal').forEach((el) => el.classList.remove('mal'));
+    if (i === 1 && !coberturas().length) { ok = false; msj = 'Marcá al menos una cobertura.'; }
+    p.querySelectorAll('[required]').forEach((el) => {
+      if (el.closest('[hidden]') || el.type === 'checkbox') return;
+      const vacio = el.classList.contains('plata') ? !num(el.value) : !el.value.trim();
+      const malMail = el.type === 'email' && el.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value);
+      if (vacio || malMail) { el.classList.add('mal'); ok = false; msj = msj || (malMail ? 'Revisá el mail.' : 'Completá los campos marcados en rojo.'); }
+    });
+    if (i === pasos.length - 1 && !$('acepto').checked) { ok = false; msj = 'Falta marcar la autorización para compartir los datos.'; }
+    const e = $('error'); e.textContent = msj; e.classList.toggle('on', !ok);
+    if (!ok) { const m = p.querySelector('.mal'); m && m.focus(); }
+    return ok;
+  }
+
+  function ir(i) {
+    actual = i;
+    pasos.forEach((p, k) => p.classList.toggle('on', k === i));
+    const lista = pasos.filter((p) => !p.dataset.saltar);
+    const pos = lista.indexOf(pasos[i]) + 1;
+    $('barra').style.width = Math.round(pos / lista.length * 100) + '%';
+    $('paso-nombre').textContent = pasos[i].dataset.nombre;
+    $('paso-num').textContent = `Paso ${pos} de ${lista.length}`;
+    $('ant').hidden = i === 0;
+    $('sig').textContent = i === pasos.length - 1 ? 'Enviar a A1 Broker' : 'Siguiente';
+    $('error').classList.remove('on');
+    if (i === pasos.length - 1) armarResumen();
+    if (empezo) $('progreso').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function siguiente(dir) {
+    let i = actual + dir;
+    while (pasos[i] && pasos[i].dataset.saltar) i += dir;
+    return i;
+  }
+
+  // Datos para el mail / WhatsApp
+  function datos() {
+    const d = { 'Coberturas': coberturas().join(', ') };
+    pasos.forEach((p, k) => {
+      if (p.dataset.saltar) return;
+      p.querySelectorAll('input,select,textarea').forEach((el) => {
+        if (!el.name || el.name === 'cob' || el.closest('[hidden]') || el.id === 'acepto') return;
+        if (el.closest('#aval') && !$('aval').classList.contains('on')) return;
+        if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
+        const nombre = el.name === 'incluye' ? 'Incluye' : el.name;
+        const v = el.value.trim(); if (!v) return;
+        d[nombre] = d[nombre] ? d[nombre] + ', ' + v : v;
+      });
+    });
+    if ($('medidor').textContent && !pasos[4].dataset.saltar && tiene('Caución')) d['Relación alquiler/ingresos'] = $('medidor').textContent.replace('✓ ', '');
+    return d;
+  }
+
+  function armarResumen() {
+    const d = datos(), grupos = [
+      ['Inmobiliaria', 0, ['Inmobiliaria', 'Cargado por', 'WhatsApp inmobiliaria', 'Mail inmobiliaria']],
+      ['Coberturas', 1, ['Coberturas']],
+      ['Contrato', 2, ['Borrador de contrato', 'Inicio del contrato', 'Plazo', 'Alquiler inicial', 'Valor actual', 'Actualización', 'Frecuencia de ajuste', 'Incluye', 'Expensas por mes']],
+      ['Inmueble', 3, ['Dirección', 'Localidad', 'Tipo de inmueble', 'Destino', 'Superficie m2', 'Rubro comercio']],
+      ['Inquilino', 4, ['Inquilino', 'DNI/CUIT inquilino', 'Celular inquilino', 'Mail inquilino', 'Ingresos inquilino', 'Tipo de ingreso', 'Avalistas', 'Ingresos avalistas']],
+      ['Propietario', 5, ['Propietario', 'DNI/CUIT propietario', 'Celular propietario', 'Mail propietario', 'Otros inmuebles del propietario', 'Observaciones']]
+    ];
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    $('resumen').innerHTML = grupos.filter((g) => !pasos[g[1]].dataset.saltar).map(([t, k, campos]) => {
+      const filas = campos.filter((c) => d[c]).map((c) => `<dt>${esc(c)}</dt><dd>${esc(d[c])}</dd>`).join('');
+      return `<h3>${t} · <button type="button" data-ir="${k}">Corregir</button></h3><dl>${filas || '<dt>—</dt><dd></dd>'}</dl>`;
+    }).join('');
+  }
+  $('resumen').addEventListener('click', (e) => { const b = e.target.closest('[data-ir]'); if (b) ir(Number(b.dataset.ir)); });
+
+  function textoWA(d) {
+    const l = ['Hola A1 Broker, les cargué un alquiler para cotizar:',
+      `• Inmobiliaria: ${d['Inmobiliaria'] || ''} (${d['Cargado por'] || ''})`,
+      `• Coberturas: ${d['Coberturas'] || ''}`,
+      `• Inmueble: ${d['Dirección'] || ''}, ${d['Localidad'] || ''}`,
+      `• Alquiler inicial: ${d['Alquiler inicial'] || ''}`];
+    if (d['Inquilino']) l.push(`• Inquilino: ${d['Inquilino']}`);
+    l.push('Les mando el borrador del contrato por acá.');
+    return l.join('\n');
+  }
+
+  // Guardado automático (para no perder lo cargado)
+  function guardar() {
+    try {
+      const todo = {};
+      f.querySelectorAll('input,select,textarea').forEach((el) => {
+        if (!el.id && !el.name) return;
+        const k = el.id || el.name + '=' + el.value;
+        todo[k] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value;
+      });
+      localStorage.setItem(CLAVE_BORRADOR, JSON.stringify(todo));
+      localStorage.setItem(CLAVE_INMO, JSON.stringify({ inmo: $('inmo').value, inmo_quien: $('inmo_quien').value, inmo_cel: $('inmo_cel').value, inmo_mail: $('inmo_mail').value }));
+    } catch (e) {}
+  }
+  function restaurar(clave) {
+    try {
+      const todo = JSON.parse(localStorage.getItem(clave) || 'null'); if (!todo) return;
+      f.querySelectorAll('input,select,textarea').forEach((el) => {
+        const k = el.id || el.name + '=' + el.value; if (!(k in todo)) return;
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!todo[k]; else el.value = todo[k];
+      });
+    } catch (e) {}
+  }
+
+  f.addEventListener('input', () => {
+    if (!empezo) { empezo = true; evento('carga_alquiler_inicio'); }
+    aplicarCondiciones(); medir(); guardar();
+  });
+  f.addEventListener('change', () => { aplicarCondiciones(); medir(); guardar(); });
+
+  $('ant').addEventListener('click', () => ir(siguiente(-1)));
+  $('sig').addEventListener('click', async () => {
+    if (!validar(actual)) return;
+    if (actual < pasos.length - 1) { evento('carga_alquiler_paso', { paso: pasos[actual].dataset.nombre }); return ir(siguiente(1)); }
+    const d = datos(), btn = $('sig');
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    try {
+      const r = await fetch(`https://formsubmit.co/ajax/${AVISO_MAIL}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.assign({
+          _subject: `Alquiler a cotizar: ${d['Inmobiliaria']} · ${d['Dirección']} (${d['Coberturas']})`,
+          _template: 'table', _captcha: 'false', _replyto: d['Mail inmobiliaria']
+        }, d))
+      });
+      if (!r.ok) throw new Error('envio');
+    } catch (e) {
+      btn.disabled = false; btn.textContent = 'Enviar a A1 Broker';
+      const er = $('error'); er.innerHTML = 'No se pudo enviar. Probá de nuevo o <a id="err-wa" target="_blank" rel="noopener">mandalo por WhatsApp</a>.';
+      $('err-wa').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(textoWA(d))}`; er.classList.add('on');
+      return;
+    }
+    evento('carga_alquiler_enviada', { coberturas: d['Coberturas'] });
+    $('btn-wa').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(textoWA(d))}`;
+    try { localStorage.removeItem(CLAVE_BORRADOR); } catch (e) {}
+    f.hidden = true; $('progreso').hidden = true; $('listo').classList.add('on');
+    $('listo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('otro').addEventListener('click', () => {
+    f.reset(); restaurar(CLAVE_INMO);
+    f.querySelectorAll('.plata').forEach((el) => el.value = '');
+    $('btn-wa').href = `https://wa.me/${WHATSAPP}`;
+    f.hidden = false; $('progreso').hidden = false; $('listo').classList.remove('on');
+    $('sig').disabled = false; aplicarCondiciones(); medir(); ir(1);
+  });
+
+  // Inicio: datos de la inmobiliaria guardados y, si quedó algo a medio cargar, lo recupera
+  restaurar(CLAVE_INMO); restaurar(CLAVE_BORRADOR);
+  aplicarCondiciones(); medir();
+  ir($('inmo').value && $('inmo_mail').value && localStorage.getItem(CLAVE_INMO) && !localStorage.getItem(CLAVE_BORRADOR) ? 1 : 0);
+  if (actual === 0) window.scrollTo(0, 0);
+  // ---- Pestañas y alta de inmobiliaria aliada ----
+  function modo(m) {
+    const alia = m === 'alia';
+    $('modo-carga').classList.toggle('on', !alia); $('modo-alia').classList.toggle('on', alia);
+    $('tab-carga').setAttribute('aria-selected', !alia); $('tab-alia').setAttribute('aria-selected', alia);
+    history.replaceState(null, '', alia ? '#aliada' : location.pathname);
+  }
+  $('tab-carga').addEventListener('click', () => modo('carga'));
+  $('tab-alia').addEventListener('click', () => modo('alia'));
+  $('al_ir').addEventListener('click', () => {
+    ['inmo', 'inmo_mail'].forEach((k, i) => { if (!$(k).value) $(k).value = $(['al_inmo', 'al_mail'][i]).value; });
+    if (!$('inmo_quien').value) $('inmo_quien').value = $('al_quien').value;
+    if (!$('inmo_cel').value) $('inmo_cel').value = $('al_cel').value;
+    guardar(); modo('carga'); ir(1);
+  });
+  if (location.hash === '#aliada') modo('alia');
+  $('alia').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const a = $('alia'), er = $('al_error'); let msj = '';
+    a.querySelectorAll('.mal').forEach((el) => el.classList.remove('mal'));
+    a.querySelectorAll('[required]').forEach((el) => {
+      if (el.type === 'checkbox') return;
+      const malMail = el.type === 'email' && el.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value);
+      if (!el.value.trim() || malMail) { el.classList.add('mal'); msj = msj || (malMail ? 'Revisá el mail.' : 'Completá los campos marcados en rojo.'); }
+    });
+    if (!msj && !$('al_acepto').checked) msj = 'Falta marcar que aceptás el uso de los datos.';
+    er.textContent = msj; er.classList.toggle('on', !!msj);
+    if (msj) { const m = a.querySelector('.mal'); m && m.focus(); return; }
+    const d = {};
+    a.querySelectorAll('input,select').forEach((el) => {
+      if (!el.name || ((el.type === 'checkbox') && !el.checked)) return;
+      const v = el.value.trim(); if (v) d[el.name] = d[el.name] ? d[el.name] + ', ' + v : v;
+    });
+    const btn = $('al_btn'); btn.disabled = true; btn.textContent = 'Enviando…';
+    try {
+      const r = await fetch(`https://formsubmit.co/ajax/${AVISO_MAIL}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.assign({ _subject: `Nueva inmobiliaria aliada: ${d['Inmobiliaria']} (${d['Localidad']})`, _template: 'table', _captcha: 'false', _replyto: d['Mail'] }, d))
+      });
+      if (!r.ok) throw new Error('envio');
+    } catch (e2) {
+      btn.disabled = false; btn.textContent = 'Quiero sumarme';
+      er.innerHTML = 'No se pudo enviar. Probá de nuevo o <a target="_blank" rel="noopener" href="https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hola A1 Broker, soy de la inmobiliaria ' + d['Inmobiliaria'] + ' y quiero trabajar con ustedes.') + '">escribinos por WhatsApp</a>.';
+      er.classList.add('on'); return;
+    }
+    evento('alta_inmobiliaria', { localidad: d['Localidad'] || '' });
+    a.hidden = true; $('al_listo').classList.add('on');
+  });
+})();
+</script>
+</body>
+</html>
