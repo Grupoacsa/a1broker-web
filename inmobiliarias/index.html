@@ -39,15 +39,19 @@ a{color:var(--violeta)}
 .top img{height:40px;width:auto;display:block}
 .top a.wa{font-size:13px;font-weight:700;text-decoration:none;color:var(--violeta);border:2px solid var(--lila);padding:7px 12px;border-radius:999px;background:#fff}
 
-.hero{position:relative;overflow:hidden;max-width:860px;margin:0 auto;padding:8px 16px 26px;text-align:center}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(50px);z-index:0;opacity:.35}
+.hero{position:relative;overflow:hidden;max-width:860px;margin:0 auto 18px;padding:30px 20px 34px;text-align:center;background:linear-gradient(160deg,#0b1026 0%,#141a3d 60%,#1d1240 100%);border-radius:0 0 28px 28px;color:#fff}
+@media (min-width:880px){.hero{border-radius:28px}}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);z-index:0;opacity:.45}
 .hero::before{width:260px;height:260px;background:var(--fucsia);top:-90px;left:-70px}
-.hero::after{width:240px;height:240px;background:var(--turquesa);top:-40px;right:-80px}
+.hero::after{width:260px;height:260px;background:var(--violeta);bottom:-120px;right:-80px}
 .hero>*{position:relative;z-index:1}
 .pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,var(--violeta),var(--fucsia));padding:6px 14px;border-radius:999px}
 .hero h1{font-size:clamp(26px,6vw,40px);line-height:1.12;margin:12px 0 8px;font-weight:800}
 .hero h1 span{background:linear-gradient(90deg,var(--violeta),var(--fucsia));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{margin:0 auto;max-width:540px;color:var(--gris)}
+.hero p{margin:0 auto;max-width:540px;color:rgba(255,255,255,.78)}
+.hero h1 span{background:linear-gradient(90deg,#ff4fb0,#b26bff)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.hero .pill{background:rgba(255,20,147,.15);border:1px solid rgba(255,20,147,.45);color:#ff6ec4}
+.hero .chips span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
 .chips span{font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--linea)}
 
@@ -164,6 +168,16 @@ textarea{min-height:76px;resize:vertical}
 .credencial div{background:linear-gradient(135deg,var(--lila),var(--rosa));border-radius:16px;padding:12px}
 .credencial small{display:block;font-size:12px;font-weight:700;color:var(--gris)}
 .credencial b{display:block;font-size:30px;font-weight:800;color:var(--violeta);letter-spacing:.04em}
+.medidor.rojo{display:block;background:#fef2f2;color:#991b1b}
+.medidor .pct{font-size:22px;font-weight:800;vertical-align:-2px}
+.medidor.rojo .pct{color:#dc2626}
+.medidor.ok .pct{color:#16a34a}
+.contactar{margin-top:10px;border:2px solid #fca5a5;background:#fff;border-radius:16px;padding:14px;font-size:14px}
+.contactar b{display:block;color:#b91c1c;font-size:15px;margin-bottom:4px}
+.contactar span{display:block;color:var(--gris)}
+.contactar .btn{display:block;margin-top:12px}
+.total{margin-top:10px;font-size:14px;color:var(--gris);font-weight:600}
+.total b{color:var(--violeta);font-size:16px}
 footer{text-align:center;color:var(--gris);font-size:12.5px;padding:26px 16px 30px;line-height:1.6}
 footer img{height:28px;vertical-align:middle;margin-right:6px}
 </style>
@@ -178,7 +192,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
 <section class="hero">
   <span class="pill">Para inmobiliarias</span>
   <h1>Cargá el alquiler y <span>te lo cotizamos</span></h1>
-  <p>Completás los datos desde el celular en 2 minutos, adjuntás el precontrato y los recibos, y te respondemos por WhatsApp.</p>
+  <p>Completás los datos en 2 minutos y te respondemos por WhatsApp con la cotización.</p>
   <div class="chips"><span>🔐 Caución</span><span>🔥 Incendio + RC linderos</span><span>🏠 RC del propietario</span></div>
 </section>
 
@@ -260,8 +274,16 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
         <div><label for="q_nom">Nombre y apellido</label><input id="q_nom" name="Inquilino"></div>
         <div><label for="q_doc">CUIT o CUIL</label><input id="q_doc" name="CUIT/CUIL inquilino" inputmode="numeric" placeholder="20-12345678-9"></div>
       </div>
-      <label for="q_ing">Ingreso según recibo de sueldo <span class="op">(neto por mes)</span></label>
-      <div class="pesos"><span>$</span><input id="q_ing" name="Ingreso recibo de sueldo" class="plata" inputmode="numeric" placeholder="0"></div>
+      <div class="g2">
+        <div><label for="q_ing">Ingreso del inquilino <span class="op">(neto por mes)</span></label>
+          <div class="pesos"><span>$</span><input id="q_ing" name="Ingreso del inquilino" class="plata" inputmode="numeric" placeholder="0"></div></div>
+        <div><label for="q_coh">Ingresos de cohabitantes <span class="op">(si hay)</span></label>
+          <div class="pesos"><span>$</span><input id="q_coh" name="Ingresos de cohabitantes" class="plata" inputmode="numeric" placeholder="0"></div></div>
+      </div>
+      <p class="ayuda" style="font-size:12.5px;margin-top:6px">Podés sumar los sueldos de quienes van a vivir con el inquilino.</p>
+      <div class="total" id="total" hidden>Total de ingresos: <b id="total_n"></b></div>
+      <input type="hidden" name="Total de ingresos" id="total_h">
+      <input type="hidden" name="Alquiler sobre ingresos" id="pct_h">
 
       <h2 class="sec"><i>3</i>Inmueble y contrato</h2>
       <label for="i_dir">Domicilio del riesgo</label>
@@ -276,6 +298,11 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
         <div><label for="i_m2">Metros cuadrados</label><input id="i_m2" name="Metros cuadrados" inputmode="numeric" placeholder="Ej.: 55"></div>
       </div>
       <div id="medidor" class="medidor" role="status"></div>
+      <div id="contactar" class="contactar" hidden>
+        <b>⚠️ El alquiler supera el 25 % de los ingresos.</b>
+        <span>Contactate con A1 Broker antes de seguir: vemos juntos cómo resolverlo (avalistas u otra opción).</span>
+        <a class="btn wa" href="https://wa.me/5491133258129?text=Hola%20A1%20Broker%2C%20tengo%20un%20alquiler%20que%20supera%20el%2025%25%20de%20los%20ingresos" target="_blank" rel="noopener">Hablar con A1 por WhatsApp</a>
+      </div>
 
       <label class="tilde"><input type="checkbox" id="x_exp" name="Asegurar expensas" value="Sí"> <span>¿Quieren asegurar también las expensas?</span></label>
       <div id="b_exp" hidden><label for="x_exp_m">Monto de expensas <span class="op">(por mes)</span></label>
@@ -291,12 +318,12 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
       </div>
 
       <h2 class="sec"><i>5</i>Adjuntos</h2>
-      <div class="nota" style="margin-top:8px">📎 <b>Acordate de adjuntar el precontrato y los recibos de sueldo.</b> Sin eso no podemos cotizar la caución.</div>
+      <div class="nota" style="margin-top:8px">✅ <b>Para cotizar no hace falta el precontrato ni los recibos de sueldo.</b> Si ya los tenés, adjuntalos y lo agilizamos.</div>
       <label class="subir" for="a_contrato"><b>📄 Precontrato</b><span id="n_contrato">Tocá para elegir el archivo (PDF o foto)</span>
         <input id="a_contrato" type="file" name="Precontrato" accept=".pdf,.doc,.docx,image/*"></label>
       <label class="subir" for="a_recibos"><b>🧾 Recibos de sueldo</b><span id="n_recibos">Podés elegir varios archivos o fotos</span>
         <input id="a_recibos" type="file" name="Recibos de sueldo" accept=".pdf,image/*" multiple></label>
-      <p class="ayuda" style="font-size:12.5px">Hasta 10 MB entre todos. Si no los tenés ahora, podés enviar igual y mandarlos después por WhatsApp.</p>
+      <p class="ayuda" style="font-size:12.5px">Opcional. Hasta 10 MB entre todos.</p>
 
       <label class="acepto"><input type="checkbox" id="acepto"> <span>Tengo autorización del inquilino y del propietario para compartir estos datos con A1 Broker con el fin de cotizar seguros.</span></label>
       <p class="legal">El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley N° 25.326. La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
@@ -339,7 +366,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
   const evento = (n, p) => { try { window.gtag && gtag('event', n, Object.assign({ ubicacion: location.pathname }, p || {})); } catch (e) {} };
   const num = (v) => Number(String(v || '').replace(/\D/g, '')) || 0;
   const pesos = (n) => n.toLocaleString('es-AR');
-  let empezo = false, avisado = false;
+  let empezo = false, avisado = true; // los adjuntos no son necesarios para cotizar
 
   const PROVINCIAS = ['Buenos Aires', 'Ciudad de Buenos Aires', 'Catamarca', 'Chaco', 'Chubut', 'Córdoba', 'Corrientes', 'Entre Ríos', 'Formosa', 'Jujuy', 'La Pampa', 'La Rioja', 'Mendoza', 'Misiones', 'Neuquén', 'Río Negro', 'Salta', 'San Juan', 'San Luis', 'Santa Cruz', 'Santa Fe', 'Santiago del Estero', 'Tierra del Fuego', 'Tucumán'];
   const LOCALIDADES_BA = ['Ituzaingó', 'Villa Udaondo', 'Castelar', 'Morón', 'Haedo', 'El Palomar', 'Villa Sarmiento', 'Hurlingham', 'William C. Morris', 'Villa Tesei', 'San Antonio de Padua', 'Merlo', 'Libertad', 'Parque San Martín', 'Moreno', 'Paso del Rey', 'Francisco Álvarez', 'General Rodríguez', 'Ramos Mejía', 'San Justo', 'Isidro Casanova', 'Ciudadela', 'Caseros', 'Santos Lugares', 'Bella Vista', 'Muñiz', 'San Miguel', 'José C. Paz'];
@@ -373,12 +400,17 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
   $('mas').addEventListener('click', agregarItem);
 
   function medir() {
-    const alq = num($('c_valor').value) + ($('x_exp').checked ? num($('x_exp_m').value) : 0), ing = num($('q_ing').value), m = $('medidor');
-    if (!alq || !ing) { m.className = 'medidor'; return; }
-    const pct = Math.round(alq / ing * 100);
-    if (pct <= 30) { m.className = 'medidor ok'; m.textContent = `✓ El alquiler${$('x_exp').checked ? ' con expensas' : ''} es el ${pct} % del ingreso. Para la caución, entra sin avalistas.`; }
-    else { m.className = 'medidor no'; m.textContent = `El alquiler${$('x_exp').checked ? ' con expensas' : ''} es el ${pct} % del ingreso (máximo 30 %). Para la caución va a necesitar avalistas o sumar otro ingreso.`; }
+    const alq = num($('c_valor').value) + ($('x_exp').checked ? num($('x_exp_m').value) : 0);
+    const ing = num($('q_ing').value) + num($('q_coh').value), m = $('medidor');
+    $('total').hidden = !ing; $('total_n').textContent = '$ ' + pesos(ing); $('total_h').value = ing ? '$ ' + pesos(ing) : '';
+    if (!alq || !ing) { m.className = 'medidor'; $('contactar').hidden = true; $('pct_h').value = ''; return; }
+    const pct = Math.round(alq / ing * 1000) / 10, txt = String(pct).replace('.', ',');
+    const que = $('x_exp').checked ? 'El alquiler con expensas' : 'El alquiler';
+    $('pct_h').value = txt + ' %';
+    if (pct <= 25) { m.className = 'medidor ok'; m.innerHTML = `✓ ${que} es el <b class="pct">${txt} %</b> de los ingresos. Está dentro del 25 %.`; $('contactar').hidden = true; }
+    else { m.className = 'medidor rojo'; m.innerHTML = `${que} es el <b class="pct">${txt} %</b> de los ingresos.`; $('contactar').hidden = false; }
   }
+
 
   // Nombre de los archivos elegidos
   [['a_contrato', 'n_contrato'], ['a_recibos', 'n_recibos']].forEach(([i, n]) => $(i).addEventListener('change', () => {
@@ -390,7 +422,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
 
   f.addEventListener('input', (ev) => { ev.target.classList && ev.target.classList.remove('mal'); if (!empezo) { empezo = true; evento('carga_alquiler_inicio'); } medir(); });
 
-  const NOMBRES = { inmo: 'Inmobiliaria', inmo_cel: 'WhatsApp de contacto', q_nom: 'Nombre del inquilino', q_doc: 'CUIT/CUIL del inquilino', q_ing: 'Ingreso del recibo', i_dir: 'Domicilio del riesgo', i_loc: 'Localidad', c_valor: 'Valor inicial', i_m2: 'Metros cuadrados', p_nom: 'Nombre del propietario', p_doc: 'CUIT del propietario' };
+  const NOMBRES = { inmo: 'Inmobiliaria', inmo_cel: 'WhatsApp de contacto', q_nom: 'Nombre del inquilino', q_doc: 'CUIT/CUIL del inquilino', q_ing: 'Ingreso del inquilino', i_dir: 'Domicilio del riesgo', i_loc: 'Localidad', c_valor: 'Valor inicial', i_m2: 'Metros cuadrados', p_nom: 'Nombre del propietario', p_doc: 'CUIT del propietario' };
   f.addEventListener('submit', (e) => {
     const er = $('error'), av = $('aviso');
     er.classList.remove('on');
@@ -407,7 +439,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
       av.textContent = `📎 No adjuntaste ${sinAdj.join(' ni ')}. Podés enviar igual y mandarlos después por WhatsApp.`;
       av.classList.add('on'); $('sig').textContent = 'Enviar igual'; av.scrollIntoView({ block: 'center', behavior: 'smooth' }); return;
     }
-    $('faltan').value = [...faltan, ...sinAdj.map((x) => x.replace(/^(el|los) /, ''))].join(', ') || 'Ninguno';
+    $('faltan').value = faltan.join(', ') || 'Ninguno';
     f.querySelectorAll('.plata').forEach((el) => { if (el.value) el.value = '$ ' + el.value; });
     const loc = $('i_loc').value === 'Otra' ? $('i_loc_otra').value : $('i_loc').value;
     $('asunto').value = `Alquiler a cotizar: ${$('inmo').value || 'sin inmobiliaria'} · ${$('i_dir').value || 'sin domicilio'}${loc ? ', ' + loc : ''}`;
