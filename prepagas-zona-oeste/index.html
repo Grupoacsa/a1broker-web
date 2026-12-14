@@ -252,6 +252,16 @@ footer .ssn img{height:38px;width:auto;background:#fff;border-radius:6px;padding
   </div>
 </section>
 
+<section class="buscasan" aria-label="Buscador de sanatorios">
+  <div class="contenedor">
+    <form action="/sanatorios-prepagas/" method="get" class="buscasan-f">
+      <label for="bq"><b>¿Qué prepaga tiene tu sanatorio?</b> Buscalo:</label>
+      <input id="bq" name="q" type="search" placeholder="Ej.: Trinidad, Italiano de San Justo…">
+      <button class="btn" type="submit" data-track="buscar_sanatorio" data-pos="prepagas-zona-oeste">Buscar</button>
+    </form>
+  </div>
+</section>
+<style>.buscasan{background:#fff;padding:20px 0;border-bottom:1px solid var(--linea)}.buscasan-f{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.buscasan-f label{color:var(--texto)}.buscasan-f input{flex:1 1 260px;font:inherit;padding:12px 14px;border:1px solid var(--linea);border-radius:10px}.buscasan-f .btn{background:var(--naranja);color:#fff;border:0;cursor:pointer}</style>
 <section class="logos" aria-label="Prepagas que cotizamos">
   <div class="contenedor">
     <p>Cotizamos y comparamos las principales prepagas</p>
