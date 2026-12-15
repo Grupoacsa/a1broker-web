@@ -18,3 +18,5 @@
 @keyframes a1pulse{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.15),0 0 0 0 rgba(255,255,255,.7)}50%{box-shadow:0 6px 18px rgba(0,0,0,.15),0 0 0 10px rgba(255,255,255,0)}}
 .a1cta-b{animation:a1pulse 2.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.a1cta-b{animation:none}}
+
+.a1a p+p{margin-top:.6em}
