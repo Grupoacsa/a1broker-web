@@ -21,6 +21,7 @@
 - [Medicina prepaga](https://a1broker.com.ar/medicina-prepaga/): comparación de planes de Swiss Medical, Galeno, Omint, Sancor Salud y Prevención Salud
 - [Prepagas en zona oeste](https://a1broker.com.ar/prepagas-zona-oeste/): clínicas, cartillas y promociones vigentes
 - [Derivar aportes a una prepaga](https://a1broker.com.ar/derivar-aportes/): códigos RNAS de cada prepaga y pasos para pasar la obra social a una prepaga
+- [Cotizar prepaga](https://a1broker.com.ar/cotizar-prepaga/): formulario de 4 pasos para pedir opciones de prepaga, sin costo
 - [Buscador de sanatorios por prepaga](https://a1broker.com.ar/sanatorios-prepagas/): qué prepaga (Swiss Medical, Galeno, Omint, Sancor Salud, Prevención Salud) cubre cada sanatorio de zona oeste, CABA y GBA
 
 ## Otros seguros
