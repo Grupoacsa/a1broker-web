@@ -20,3 +20,7 @@
 @media (prefers-reduced-motion:reduce){.a1cta-b{animation:none}}
 
 .a1a p+p{margin-top:.6em}
+
+.a1sp p+p{margin-top:.6em}
+
+.a1ln{display:block}.a1ln+.a1ln{margin-top:.5em}
