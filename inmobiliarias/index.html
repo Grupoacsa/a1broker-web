@@ -94,6 +94,7 @@ textarea{min-height:76px;resize:vertical}
 .bloque-aval{display:none;margin-top:6px;border-left:4px solid var(--fucsia);padding-left:12px}
 .bloque-aval.on{display:block}
 .suma{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px;color:#065f46}.suma b{font-size:18px}.suma small{display:block;font-size:12.5px;color:#047857;margin-top:4px}
+.costos{border:2px solid #8A2BE2;border-radius:16px;padding:14px;margin-top:18px;background:#faf5ff}.costos h3{margin:0 0 8px;font-size:16px}.costos .fila{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #e9d5ff;font-size:14px}.costos .fila span{text-align:right}.avisoc{background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:13px;color:#7c2d12}
 .nota{background:var(--lila);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#4c1d95;margin-top:14px}
 
 .resumen{border:2px solid var(--linea);border-radius:16px;padding:6px 14px;margin-top:12px;font-size:14px}
@@ -348,12 +349,29 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
         <a class="btn wa" href="https://wa.me/5491133258129?text=Hola%20A1%20Broker%2C%20tengo%20un%20alquiler%20que%20supera%20el%2025%25%20de%20los%20ingresos" target="_blank" rel="noopener">Hablar con A1 por WhatsApp</a>
       </div>
 
+      <label for="c_plazo">Plazo del contrato</label>
+      <select id="c_plazo" name="Plazo del contrato (meses)">
+        <option value="">Elegí el plazo</option>
+        <option value="12">12 meses</option>
+        <option value="24">24 meses</option>
+        <option value="36">36 meses</option>
+      </select>
+
       <label class="tilde"><input type="checkbox" id="x_exp" name="Asegurar expensas" value="Sí"> <span>¿Quieren asegurar también las expensas?</span></label>
       <div id="b_exp" hidden><label for="x_exp_m">Monto de expensas <span class="op">(por mes)</span></label>
         <div class="pesos"><span>$</span><input id="x_exp_m" name="Monto expensas" class="plata" inputmode="numeric" placeholder="0"></div></div>
       <label class="tilde"><input type="checkbox" id="x_otros"> <span>¿Quieren asegurar otros ítems? <span class="op">(ABL, servicios, etc.)</span></span></label>
       <div id="b_otros" hidden><div id="otros"></div>
         <button type="button" class="mas" id="mas">+ Agregar otro ítem</button></div>
+
+      <div id="costos" class="costos" hidden>
+        <h3>💰 Costo estimado de los seguros</h3>
+        <div id="cs_caucion"></div>
+        <div id="cs_incendio"></div>
+        <div class="fila"><b>RC del propietario</b><span>A cotizar</span></div>
+        <p class="avisoc"><b>⚠️ Cotizar no significa aceptar el riesgo.</b> Son valores estimados: la aseguradora debe analizar cada caso. Te respondemos y en ese momento te pedimos la documentación para hacer las pólizas.</p>
+      </div>
+      <input type="hidden" id="cs_h" name="Costo estimado mostrado">
 
       <h2 class="sec"><i>4</i>Propietario</h2>
       <div class="g2">
@@ -452,14 +470,43 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
     'Río Negro': 1.08, 'Neuquén': 1.08, 'Chubut': 1.26, 'Santa Cruz': 1.26, 'Tierra del Fuego': 1.54 };
   function sumar() {
     const m2 = num($('i_m2').value), vm2 = Number(($('i_tipo').selectedOptions[0] || {}).dataset?.v || 0), z = ZONA[$('i_prov').value] || 1, b = $('suma');
-    if (!m2 || !vm2) { b.hidden = true; $('suma_h').value = ''; return; }
+    if (!m2 || !vm2) { b.hidden = true; $('suma_h').value = ''; costos(); return; }
     const total = Math.round(m2 * vm2 * z / 1000) * 1000, porM2 = Math.round(vm2 * z);
     b.hidden = false;
     b.innerHTML = `🏠 Suma asegurada del edificio: <b>$ ${pesos(total)}</b><small>${pesos(m2)} m² × $ ${pesos(porM2)} por m² · valor de reconstrucción a ${VALORES_AL}</small>`;
     $('suma_h').value = '$ ' + pesos(total);
+    costos();
   }
   ['i_m2', 'i_tipo', 'i_prov'].forEach((i) => $(i).addEventListener('change', sumar));
   $('i_m2').addEventListener('input', sumar);
+
+  // Costos estimados. Para actualizar las tasas, cambiar solo TARIFA.
+  const TARIFA = {
+    caucion: { 12: 0.06667, 24: 0.05, 36: 0.04445 }, // premio contado / (alquiler + expensas) × meses
+    caucionCuotas: 1.2486,                             // en 3, 6 o 9 cuotas
+    incendio: 0.0009573,                              // premio anual incendio + RC linderos / suma edificio
+    incendioMin: 20000000, incendioMax: 1200000000, incendioCuotas: 10
+  };
+  function costos() {
+    const alq = num($('c_valor').value) + ($('x_exp').checked ? num($('x_exp_m').value) : 0), meses = Number($('c_plazo').value);
+    const sumaEd = num($('suma_h').value), box = $('costos'), txt = [];
+    let html = '';
+    if (alq && meses) {
+      const contado = Math.round(alq * meses * TARIFA.caucion[meses]), cuotas = Math.round(contado * TARIFA.caucionCuotas);
+      html = `<div class="fila"><b>Caución de alquiler</b><span>Contado <b>$&nbsp;${pesos(contado)}</b><br>En 3, 6 o 9 cuotas: $&nbsp;${pesos(cuotas)} en total</span></div>`;
+      txt.push(`Caución: contado $ ${pesos(contado)} / cuotas $ ${pesos(cuotas)}`);
+    }
+    $('cs_caucion').innerHTML = html; html = '';
+    if (sumaEd) {
+      const sa = Math.min(Math.max(sumaEd, TARIFA.incendioMin), TARIFA.incendioMax), anual = Math.round(sa * TARIFA.incendio);
+      html = `<div class="fila"><b>Incendio + RC linderos</b><span>Anual <b>$&nbsp;${pesos(anual)}</b><br>o ${TARIFA.incendioCuotas} cuotas de $&nbsp;${pesos(Math.round(anual / TARIFA.incendioCuotas))}</span></div>`;
+      txt.push(`Incendio: anual $ ${pesos(anual)}`);
+    }
+    $('cs_incendio').innerHTML = html;
+    box.hidden = !txt.length; $('cs_h').value = txt.join(' | ');
+  }
+  ['c_plazo', 'i_tipo', 'i_prov', 'x_exp'].forEach((i) => $(i).addEventListener('change', costos));
+  f.addEventListener('input', costos);
 
   function medir() {
     const alq = num($('c_valor').value) + ($('x_exp').checked ? num($('x_exp_m').value) : 0);
