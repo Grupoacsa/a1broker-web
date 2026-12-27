@@ -178,6 +178,10 @@ textarea{min-height:76px;resize:vertical}
 .contactar .btn{display:block;margin-top:12px}
 .total{margin-top:10px;font-size:14px;color:var(--gris);font-weight:600}
 .total b{color:var(--violeta);font-size:16px}
+.olvido{text-align:center;margin:14px 0 0}
+.link{background:none;border:0;color:var(--violeta);font:700 14px Montserrat,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
+.q-bot{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+#panel-clave{margin-bottom:12px}
 footer{text-align:center;color:var(--gris);font-size:12.5px;padding:26px 16px 30px;line-height:1.6}
 footer img{height:28px;vertical-align:middle;margin-right:6px}
 </style>
@@ -236,6 +240,18 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
         </div>
         <p class="error" id="e_err" role="alert"></p>
         <div class="nav"><button type="submit" class="btn sig" id="e_btn">Entrar</button></div>
+        <p class="olvido"><button type="button" class="link" id="ir-olvido">¿Olvidaste la clave?</button></p>
+      </form>
+      <form id="f-olvido" novalidate hidden>
+        <h2 class="t-ing">Recuperar la clave</h2>
+        <p class="ayuda">Poné el N.º de tu inmobiliaria y el WhatsApp con el que te registraste. Si coincide, A1 Broker te manda la clave a ese WhatsApp.</p>
+        <div class="g2">
+          <div><label for="o_num">N.º de inmobiliaria</label><input id="o_num" inputmode="numeric" placeholder="Ej.: 28"></div>
+          <div><label for="o_cel">Tu WhatsApp</label><input id="o_cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 2345-6789"></div>
+        </div>
+        <p class="error" id="o_err" role="alert"></p>
+        <div class="nota" id="o_ok" hidden>✅ Listo. Si ese WhatsApp está registrado en la inmobiliaria, te llega la clave por WhatsApp en breve. Tu clave no cambia.</div>
+        <div class="nav"><button type="button" class="btn ant" id="o_volver">Volver</button><button type="submit" class="btn sig" id="o_btn">Pedir mi clave</button></div>
       </form>
       <div id="bienvenida" class="listo">
         <div class="tick">✓</div>
@@ -250,7 +266,21 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
       </div>
     </div>
   </div>
-  <div class="quien" id="quien" hidden><span>🏢 <b id="q_inmo"></b> · N.º <b id="q_num"></b><br>👤 Carga: <b id="q_miembro"></b></span><button type="button" id="q_cambiar">Cambiar</button></div>
+  <div class="quien" id="quien" hidden><span>🏢 <b id="q_inmo"></b> · N.º <b id="q_num"></b><br>👤 Carga: <b id="q_miembro"></b></span><span class="q-bot"><button type="button" id="q_clave">🔑 Cambiar clave</button><button type="button" id="q_cambiar">Cambiar usuario</button></span></div>
+  <div class="card" id="panel-clave" hidden>
+    <form id="f-clave" class="cuerpo" novalidate style="padding-top:16px">
+      <h2 class="t-ing">Cambiar la clave del equipo</h2>
+      <p class="ayuda">La clave nueva es para toda la inmobiliaria: avisale a tu equipo. Le mandamos un aviso por mail a la inmobiliaria.</p>
+      <label for="c_ant">Clave anterior</label><input id="c_ant" inputmode="numeric" maxlength="4" autocomplete="off">
+      <div class="g2">
+        <div><label for="c_nueva">Clave nueva <span class="op">(4 números)</span></label><input id="c_nueva" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+        <div><label for="c_rep">Repetí la clave nueva</label><input id="c_rep" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+      </div>
+      <p class="error" id="c_err" role="alert"></p>
+      <div class="nota" id="c_ok" hidden>✅ Clave cambiada. Pasale la clave nueva a tu equipo.</div>
+      <div class="nav"><button type="button" class="btn ant" id="c_cerrar">Cerrar</button><button type="submit" class="btn sig" id="c_btn">Cambiar clave</button></div>
+    </form>
+  </div>
   <div class="card modo on" id="modo-carga">
     <form id="f" class="cuerpo" action="https://formsubmit.co/comercial@a1broker.com.ar" method="POST" enctype="multipart/form-data" novalidate autocomplete="on">
       <input type="hidden" name="_subject" id="asunto" value="Alquiler a cotizar">
@@ -519,7 +549,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
 
   $('f-equipo').addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!$('e_num').value.trim() || !$('e_clave').value.trim() || !$('e_nom').value.trim()) return errorEn('e_err', 'Completá el N.º, la clave y tu nombre.');
+    if (!$('e_num').value.trim() || !$('e_clave').value.trim() || !$('e_nom').value.trim() || !$('e_cel').value.trim()) return errorEn('e_err', 'Completá el N.º, la clave, tu nombre y tu WhatsApp (sirve para recuperar la clave).');
     errorEn('e_err', ''); const b = $('e_btn'); b.disabled = true; b.textContent = 'Entrando…';
     try {
       const r = await llamar({ accion: 'unirse', num: $('e_num').value.trim(), clave: $('e_clave').value.trim(), nombre: $('e_nom').value, cel: $('e_cel').value });
@@ -528,6 +558,36 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
       evento('alta_miembro', { numero: r.num }); history.replaceState(null, '', location.pathname); mostrar(); window.scrollTo(0, 0);
     } catch (err) { errorEn('e_err', err.message === 'clave' ? 'El N.º o la clave no coinciden. Revisalos con tu equipo.' : 'No se pudo entrar. Probá de nuevo en un rato.'); }
     b.disabled = false; b.textContent = 'Entrar';
+  });
+  // Olvidé mi clave
+  function verOlvido(si) { $('f-equipo').hidden = si; $('f-olvido').hidden = !si; $('o_ok').hidden = true; errorEn('o_err', ''); if (si && $('e_num').value) $('o_num').value = $('e_num').value; }
+  $('ir-olvido').addEventListener('click', () => verOlvido(true));
+  $('o_volver').addEventListener('click', () => verOlvido(false));
+  $('f-olvido').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!$('o_num').value.trim() || $('o_cel').value.replace(/\D/g, '').length < 8) return errorEn('o_err', 'Poné el N.º y tu WhatsApp completo.');
+    errorEn('o_err', ''); const b = $('o_btn'); b.disabled = true; b.textContent = 'Enviando…';
+    try { await llamar({ accion: 'recuperar', num: $('o_num').value.trim(), cel: $('o_cel').value }); $('o_ok').hidden = false; evento('pedido_clave'); }
+    catch (err) { errorEn('o_err', 'No se pudo pedir. Probá de nuevo o escribinos por WhatsApp al 11 3325-8129.'); }
+    b.disabled = false; b.textContent = 'Pedir mi clave';
+  });
+
+  // Cambiar la clave (pide la anterior)
+  $('q_clave').addEventListener('click', () => { $('panel-clave').hidden = false; $('c_ok').hidden = true; errorEn('c_err', ''); $('f-clave').reset(); $('c_ant').focus(); });
+  $('c_cerrar').addEventListener('click', () => { $('panel-clave').hidden = true; });
+  $('f-clave').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const eq = leer(), ant = $('c_ant').value.trim(), nueva = $('c_nueva').value.trim();
+    if (!ant) return errorEn('c_err', 'Poné la clave anterior.');
+    if (!/^\d{4}$/.test(nueva)) return errorEn('c_err', 'La clave nueva tiene que ser de 4 números.');
+    if (nueva !== $('c_rep').value.trim()) return errorEn('c_err', 'Las dos claves nuevas no coinciden.');
+    errorEn('c_err', ''); const b = $('c_btn'); b.disabled = true; b.textContent = 'Cambiando…';
+    try {
+      const r = await llamar({ accion: 'cambiar', num: eq.num, anterior: ant, nueva, nombre: eq.miembro });
+      if (!r.ok) throw new Error(r.error);
+      eq.clave = nueva; guardarEq(eq); $('c_ok').hidden = false; evento('cambio_clave');
+    } catch (err) { errorEn('c_err', err.message === 'clave' ? 'La clave anterior no es correcta.' : 'No se pudo cambiar. Probá de nuevo en un rato.'); }
+    b.disabled = false; b.textContent = 'Cambiar clave';
   });
   $('q_cambiar').addEventListener('click', () => { try { localStorage.removeItem(CLAVE_EQUIPO); } catch (e) {} pestana(true); mostrar(); });
 
@@ -548,7 +608,9 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
     } catch (err) {
       f.querySelectorAll('.plata').forEach((el) => { el.value = el.value.replace(/^\$ /, ''); });
       b.disabled = false; b.textContent = 'Enviar a A1 Broker';
-      const er = $('error'); er.innerHTML = 'No se pudo enviar. Probá de nuevo o <a target="_blank" rel="noopener" href="https://wa.me/' + WHATSAPP + '">escribinos por WhatsApp</a>.'; er.classList.add('on');
+      const er = $('error');
+      if (err.message === 'clave') { er.textContent = 'La clave del equipo cambió. Tocá «Cambiar usuario» y entrá con la clave nueva (si no la tenés, usá «¿Olvidaste la clave?»).'; er.classList.add('on'); return; }
+      er.innerHTML = 'No se pudo enviar. Probá de nuevo o <a target="_blank" rel="noopener" href="https://wa.me/' + WHATSAPP + '">escribinos por WhatsApp</a>.'; er.classList.add('on');
     }
   };
   mostrar();
