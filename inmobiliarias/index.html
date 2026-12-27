@@ -224,7 +224,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
           <div><label for="n_nom">Tu nombre</label><input id="n_nom" autocomplete="name"></div>
           <div><label for="n_cel">Tu WhatsApp</label><input id="n_cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 2345-6789"></div>
         </div>
-        <label for="n_mail">Mail de la inmobiliaria</label><input id="n_mail" type="email" autocomplete="email">
+        <label for="n_mail">Mail de la inmobiliaria <span class="op">(acá llega la clave si se olvida)</span></label><input id="n_mail" type="email" autocomplete="email">
         <p class="error" id="n_err" role="alert"></p>
         <div class="nav"><button type="submit" class="btn sig" id="n_btn">Obtener mi número</button></div>
       </form>
@@ -237,7 +237,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
         </div>
         <div class="g2">
           <div><label for="e_nom">Tu nombre</label><input id="e_nom" autocomplete="name"></div>
-          <div><label for="e_cel">Tu WhatsApp</label><input id="e_cel" type="tel" inputmode="tel" autocomplete="tel"></div>
+          <div><label for="e_cel">Tu WhatsApp <span class="op">(opcional)</span></label><input id="e_cel" type="tel" inputmode="tel" autocomplete="tel"></div>
         </div>
         <p class="error" id="e_err" role="alert"></p>
         <div class="nav"><button type="submit" class="btn sig" id="e_btn">Entrar</button></div>
@@ -245,13 +245,10 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
       </form>
       <form id="f-olvido" novalidate hidden>
         <h2 class="t-ing">Recuperar la clave</h2>
-        <p class="ayuda">Poné el N.º de tu inmobiliaria y el WhatsApp con el que te registraste. Si coincide, A1 Broker te manda la clave a ese WhatsApp.</p>
-        <div class="g2">
-          <div><label for="o_num">N.º de inmobiliaria</label><input id="o_num" inputmode="numeric" placeholder="Ej.: 28"></div>
-          <div><label for="o_cel">Tu WhatsApp</label><input id="o_cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 2345-6789"></div>
-        </div>
+        <p class="ayuda">Poné el N.º de tu inmobiliaria. Te mandamos la clave al mail con el que se registró la inmobiliaria.</p>
+        <label for="o_num">N.º de inmobiliaria</label><input id="o_num" inputmode="numeric" placeholder="Ej.: 28">
         <p class="error" id="o_err" role="alert"></p>
-        <div class="nota" id="o_ok" hidden>✅ Listo. Si ese WhatsApp está registrado en la inmobiliaria, te llega la clave por WhatsApp en breve. Tu clave no cambia.</div>
+        <div class="nota" id="o_ok" hidden>✅ Listo. Si el N.º es correcto, la clave llega en unos minutos al mail de la inmobiliaria (mirá también en Spam). Tu clave no cambia.</div>
         <div class="nav"><button type="button" class="btn ant" id="o_volver">Volver</button><button type="submit" class="btn sig" id="o_btn">Pedir mi clave</button></div>
       </form>
       <div id="bienvenida" class="listo">
@@ -566,7 +563,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
 
   $('f-nueva').addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!$('n_inmo').value.trim() || !$('n_nom').value.trim() || !$('n_cel').value.trim()) return errorEn('n_err', 'Completá al menos el nombre de la inmobiliaria, tu nombre y tu WhatsApp.');
+    if (!$('n_inmo').value.trim() || !$('n_nom').value.trim() || !$('n_cel').value.trim() || !/^\S+@\S+\.\S+$/.test($('n_mail').value.trim())) return errorEn('n_err', 'Completá el nombre de la inmobiliaria, tu nombre, tu WhatsApp y el mail (ahí llega la clave si se olvida).');
     errorEn('n_err', ''); const b = $('n_btn'); b.disabled = true; b.textContent = 'Creando…';
     try {
       const r = await llamar({ accion: 'registrar', inmobiliaria: $('n_inmo').value, localidad: $('n_loc').value, responsable: $('n_nom').value, cel: $('n_cel').value, mail: $('n_mail').value });
@@ -584,7 +581,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
 
   $('f-equipo').addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!$('e_num').value.trim() || !$('e_clave').value.trim() || !$('e_nom').value.trim() || !$('e_cel').value.trim()) return errorEn('e_err', 'Completá el N.º, la clave, tu nombre y tu WhatsApp (sirve para recuperar la clave).');
+    if (!$('e_num').value.trim() || !$('e_clave').value.trim() || !$('e_nom').value.trim()) return errorEn('e_err', 'Completá el N.º, la clave y tu nombre.');
     errorEn('e_err', ''); const b = $('e_btn'); b.disabled = true; b.textContent = 'Entrando…';
     try {
       const r = await llamar({ accion: 'unirse', num: $('e_num').value.trim(), clave: $('e_clave').value.trim(), nombre: $('e_nom').value, cel: $('e_cel').value });
@@ -600,9 +597,9 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
   $('o_volver').addEventListener('click', () => verOlvido(false));
   $('f-olvido').addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!$('o_num').value.trim() || $('o_cel').value.replace(/\D/g, '').length < 8) return errorEn('o_err', 'Poné el N.º y tu WhatsApp completo.');
+    if (!$('o_num').value.trim()) return errorEn('o_err', 'Poné el N.º de la inmobiliaria.');
     errorEn('o_err', ''); const b = $('o_btn'); b.disabled = true; b.textContent = 'Enviando…';
-    try { await llamar({ accion: 'recuperar', num: $('o_num').value.trim(), cel: $('o_cel').value }); $('o_ok').hidden = false; evento('pedido_clave'); }
+    try { await llamar({ accion: 'recuperar', num: $('o_num').value.trim() }); $('o_ok').hidden = false; evento('pedido_clave'); }
     catch (err) { errorEn('o_err', 'No se pudo pedir. Probá de nuevo o escribinos por WhatsApp al 11 3325-8129.'); }
     b.disabled = false; b.textContent = 'Pedir mi clave';
   });
