@@ -482,8 +482,8 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
 
   // Costos estimados. Para actualizar las tasas, cambiar solo TARIFA.
   const TARIFA = {
-    caucion: { 12: 0.06667, 24: 0.05, 36: 0.04445 }, // premio contado / (alquiler + expensas) × meses
-    caucionCuotas: 1.2486,                             // en 3, 6 o 9 cuotas
+    // Caución: premio / ((alquiler + expensas) × meses), por plazo y forma de pago. Plazo sin dato = "a cotizar".
+    caucion: { 36: { contado: 0.042426, c3: 0.049913, c6: 0.064888 } },
     incendio: 0.0009573,                              // premio anual incendio + RC linderos / suma edificio
     incendioMin: 20000000, incendioMax: 1200000000, incendioCuotas: 10
   };
@@ -492,9 +492,15 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
     const sumaEd = num($('suma_h').value), box = $('costos'), txt = [];
     let html = '';
     if (alq && meses) {
-      const contado = Math.round(alq * meses * TARIFA.caucion[meses]), cuotas = Math.round(contado * TARIFA.caucionCuotas);
-      html = `<div class="fila"><b>Caución de alquiler</b><span>Contado <b>$&nbsp;${pesos(contado)}</b><br>En 3, 6 o 9 cuotas: $&nbsp;${pesos(cuotas)} en total</span></div>`;
-      txt.push(`Caución: contado $ ${pesos(contado)} / cuotas $ ${pesos(cuotas)}`);
+      const t = TARIFA.caucion[meses];
+      if (t) {
+        const sa = alq * meses, v = (k) => Math.round(sa * t[k]);
+        html = `<div class="fila"><b>Caución de alquiler</b><span>Contado <b>$&nbsp;${pesos(v('contado'))}</b><br>3 cuotas de $&nbsp;${pesos(Math.round(v('c3') / 3))}<br>6 cuotas de $&nbsp;${pesos(Math.round(v('c6') / 6))}</span></div>`;
+        txt.push(`Caución ${meses} m: contado $ ${pesos(v('contado'))} / 3 cuotas total $ ${pesos(v('c3'))} / 6 cuotas total $ ${pesos(v('c6'))}`);
+      } else {
+        html = `<div class="fila"><b>Caución de alquiler</b><span>A cotizar</span></div>`;
+        txt.push(`Caución ${meses} m: a cotizar`);
+      }
     }
     $('cs_caucion').innerHTML = html; html = '';
     if (sumaEd) {
