@@ -93,6 +93,7 @@ textarea{min-height:76px;resize:vertical}
 .medidor.no{display:block;background:#fff7ed;color:#9a3412}
 .bloque-aval{display:none;margin-top:6px;border-left:4px solid var(--fucsia);padding-left:12px}
 .bloque-aval.on{display:block}
+.suma{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px;color:#065f46}.suma b{font-size:18px}.suma small{display:block;font-size:12.5px;color:#047857;margin-top:4px}
 .nota{background:var(--lila);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#4c1d95;margin-top:14px}
 
 .resumen{border:2px solid var(--linea);border-radius:16px;padding:6px 14px;margin-top:12px;font-size:14px}
@@ -327,6 +328,22 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
         <div><label for="c_valor">Valor inicial del contrato <span class="op">(por mes)</span></label><div class="pesos"><span>$</span><input id="c_valor" name="Valor inicial del contrato" class="plata" inputmode="numeric" placeholder="0"></div></div>
         <div><label for="i_m2">Metros cuadrados</label><input id="i_m2" name="Metros cuadrados" inputmode="numeric" placeholder="Ej.: 55"></div>
       </div>
+      <label for="i_tipo">Tipo de vivienda y calidad <span class="op">(para calcular la suma asegurada)</span></label>
+      <select id="i_tipo" name="Tipo de vivienda">
+        <option value="">Elegí una opción</option>
+        <option data-v="1866729">Casa en planta baja · económica</option>
+        <option data-v="2405309">Casa en planta baja · buena</option>
+        <option data-v="2760876">Casa en planta baja · muy buena</option>
+        <option data-v="3404035">Casa en planta baja · de lujo</option>
+        <option data-v="2196406">Casa con planta alta · buena</option>
+        <option data-v="2030467">Dúplex · económico</option>
+        <option data-v="2117718">Dúplex · bueno</option>
+        <option data-v="2202312">Departamento · económico</option>
+        <option data-v="2521199">Departamento · bueno</option>
+        <option data-v="2959668">Departamento · muy bueno</option>
+      </select>
+      <div id="suma" class="suma" hidden></div>
+      <input type="hidden" id="suma_h" name="Suma asegurada edificio (estimada)">
       <div id="medidor" class="medidor" role="status"></div>
       <div id="contactar" class="contactar" hidden>
         <b>⚠️ El alquiler supera el 25 % de los ingresos.</b>
@@ -428,6 +445,24 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
   $('x_exp').addEventListener('change', () => { $('b_exp').hidden = !$('x_exp').checked; medir(); });
   $('x_otros').addEventListener('change', () => { $('b_otros').hidden = !$('x_otros').checked; if ($('x_otros').checked && !$('otros').children.length) agregarItem(); });
   $('mas').addEventListener('click', agregarItem);
+
+  // Suma asegurada del edificio = m² × valor de reconstrucción por m² (máximo de LEA, Capital y GBA) × zona.
+  // Para actualizar: cambiar VALORES_AL y los data-v de #i_tipo (en pesos por m²).
+  const VALORES_AL = 'diciembre de 2026';
+  const ZONA = { 'Ciudad de Buenos Aires': 1, 'Buenos Aires': 1,
+    'Córdoba': 0.87, 'Santa Fe': 0.87, 'Entre Ríos': 0.87, 'La Pampa': 0.87, 'Mendoza': 0.87, 'San Juan': 0.87, 'San Luis': 0.87,
+    'Jujuy': 0.8, 'Salta': 0.8, 'Tucumán': 0.8, 'Catamarca': 0.8, 'La Rioja': 0.8, 'Santiago del Estero': 0.8, 'Chaco': 0.8, 'Formosa': 0.8, 'Misiones': 0.8, 'Corrientes': 0.8,
+    'Río Negro': 1.08, 'Neuquén': 1.08, 'Chubut': 1.26, 'Santa Cruz': 1.26, 'Tierra del Fuego': 1.54 };
+  function sumar() {
+    const m2 = num($('i_m2').value), vm2 = Number(($('i_tipo').selectedOptions[0] || {}).dataset?.v || 0), z = ZONA[$('i_prov').value] || 1, b = $('suma');
+    if (!m2 || !vm2) { b.hidden = true; $('suma_h').value = ''; return; }
+    const total = Math.round(m2 * vm2 * z / 1000) * 1000, porM2 = Math.round(vm2 * z);
+    b.hidden = false;
+    b.innerHTML = `🏠 Suma asegurada del edificio: <b>$ ${pesos(total)}</b><small>${pesos(m2)} m² × $ ${pesos(porM2)} por m² · valor de reconstrucción a ${VALORES_AL}</small>`;
+    $('suma_h').value = '$ ' + pesos(total);
+  }
+  ['i_m2', 'i_tipo', 'i_prov'].forEach((i) => $(i).addEventListener('change', sumar));
+  $('i_m2').addEventListener('input', sumar);
 
   function medir() {
     const alq = num($('c_valor').value) + ($('x_exp').checked ? num($('x_exp_m').value) : 0);
