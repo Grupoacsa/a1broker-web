@@ -506,7 +506,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
 
   // Suma asegurada del edificio = m² × valor de reconstrucción por m² (máximo de LEA, Capital y GBA) × zona.
   // Para actualizar: cambiar VALORES_AL y los data-v de #i_tipo (en pesos por m²).
-  const VALORES_AL = 'diciembre de 2026';
+  let VALORES_AL = 'diciembre de 2026';
   const ZONA = { 'Ciudad de Buenos Aires': 1, 'Buenos Aires': 1,
     'Córdoba': 0.87, 'Santa Fe': 0.87, 'Entre Ríos': 0.87, 'La Pampa': 0.87, 'Mendoza': 0.87, 'San Juan': 0.87, 'San Luis': 0.87,
     'Jujuy': 0.8, 'Salta': 0.8, 'Tucumán': 0.8, 'Catamarca': 0.8, 'La Rioja': 0.8, 'Santiago del Estero': 0.8, 'Chaco': 0.8, 'Formosa': 0.8, 'Misiones': 0.8, 'Corrientes': 0.8,
@@ -537,6 +537,22 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
     incendio: { 'Primer riesgo absoluto': 0.0009573, 'A prorrata': null },
     incendioMin: 20000000, incendioMax: 1200000000, incendioCuotas: 10, rcLinderos: 0.3
   };
+  // Las tarifas vigentes vienen de la hoja "Tarifas" de la planilla de A1 (si no responde, quedan las de arriba).
+  function aplicarTarifas(t) {
+    const n = (v) => { const t2 = String(v).replace(/[$%‰\s]/g, ''), x = typeof v === 'number' ? v : Number(t2.includes(',') ? t2.replace(/\./g, '').replace(',', '.') : t2); return isFinite(x) && String(v).trim() !== '' ? x : null; };
+    const pc = (k) => { const x = n(t[k]); return x == null ? null : x / 100; };
+    const b = [pc('BBVA caución contado %'), pc('BBVA caución 3 cuotas %'), pc('BBVA caución 6 cuotas %')];
+    if (b[0] != null) [12, 24, 36].forEach((m) => { TARIFA.caucion['BBVA'][m] = { 'Contado': b[0], '3 cuotas': b[1] || b[0], '6 cuotas': b[2] || b[0] }; });
+    [12, 24, 36].forEach((m) => { const c = pc(`Mercantil caución ${m} meses contado %`), q = pc(`Mercantil caución ${m} meses cuotas %`);
+      if (c != null) TARIFA.caucion['Mercantil Andina'][m] = { 'Contado': c, '3 cuotas': q || c, '6 cuotas': q || c, '9 cuotas': q || c }; });
+    const i1 = n(t['Incendio primer riesgo absoluto ‰']), i2 = n(t['Incendio a prorrata ‰']);
+    if (i1 != null) TARIFA.incendio['Primer riesgo absoluto'] = i1 / 1000;
+    TARIFA.incendio['A prorrata'] = i2 != null && i2 > 0 ? i2 / 1000 : null;
+    [...$('i_tipo').options].forEach((o) => { const v = n(t['m² ' + o.textContent.trim()]); if (v) o.dataset.v = String(Math.round(v)); });
+    const al = t['Valores al'];
+    if (al) { const d = new Date(al); VALORES_AL = /^\d{4}-\d\d-\d\dT/.test(String(al)) && !isNaN(d) ? d.toLocaleDateString('es-AR', { month: 'long', year: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' }) : String(al); }
+    sumar(); costos();
+  }
   const elegido = { caucion: '', incendio: '' };
   const $p = (n) => '$&nbsp;' + pesos(n);
   function tarjeta(grupo, nombre, cuerpo) {
@@ -812,6 +828,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
       $('em_ok').hidden = false; b.hidden = true;
     } catch (err) { b.disabled = false; b.textContent = 'Enviar para emitir'; errorEn('em_err', 'No se pudo enviar. Probá de nuevo.'); }
   });
+  llamar({ accion: 'tarifas' }).then((r) => { if (r && r.ok && r.tarifas) aplicarTarifas(r.tarifas); }).catch(() => {});
   mostrar();
 })();
 </script>
