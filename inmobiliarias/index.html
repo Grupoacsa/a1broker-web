@@ -383,8 +383,8 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
         <div><label for="p_doc">CUIT</label><input id="p_doc" name="CUIT propietario" inputmode="numeric" placeholder="20-12345678-9"></div>
       </div>
 
-      <h2 class="sec"><i>5</i>Adjuntos</h2>
-      <div class="nota" style="margin-top:8px">✅ <b>Para cotizar no hace falta el precontrato ni los recibos de sueldo.</b> Si ya los tenés, adjuntalos y lo agilizamos.</div>
+      <h2 class="sec"><i>5</i>Archivos para emitir <span class="op">(opcional)</span></h2>
+      <div class="nota" style="margin-top:8px">📎 <b>Si se realiza la cobertura, estos son los archivos que vamos a necesitar para emitir.</b> Si no los tenés ahora, enviá igual: te los pedimos después.</div>
       <label class="subir" for="a_contrato"><b>📄 Precontrato</b><span id="n_contrato">Tocá para elegir el archivo (PDF o foto)</span>
         <input id="a_contrato" type="file" name="Precontrato" accept=".pdf,.doc,.docx,image/*"></label>
       <label class="subir" for="a_recibos"><b>🧾 Recibos de sueldo</b><span id="n_recibos">Podés elegir varios archivos o fotos</span>
@@ -438,10 +438,18 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
   const LOCALIDADES_BA = ['Ituzaingó', 'Villa Udaondo', 'Castelar', 'Morón', 'Haedo', 'El Palomar', 'Villa Sarmiento', 'Hurlingham', 'William C. Morris', 'Villa Tesei', 'San Antonio de Padua', 'Merlo', 'Libertad', 'Parque San Martín', 'Moreno', 'Paso del Rey', 'Francisco Álvarez', 'General Rodríguez', 'Ramos Mejía', 'San Justo', 'Isidro Casanova', 'Ciudadela', 'Caseros', 'Santos Lugares', 'Bella Vista', 'Muñiz', 'San Miguel', 'José C. Paz'];
   const opt = (v, t) => `<option value="${v}">${t || v}</option>`;
   $('i_prov').innerHTML = PROVINCIAS.map((p) => opt(p)).join('');
+  // Localidades oficiales (Georef, datos.gob.ar) guardadas en localidades.json
+  let LOC = null;
+  fetch('localidades.json').then((r) => r.json()).then((j) => { LOC = j; localidades(); }).catch(() => {});
   function localidades() {
-    const ba = $('i_prov').value === 'Buenos Aires';
-    $('i_loc').innerHTML = opt('', 'Elegí') + (ba ? LOCALIDADES_BA.map((l) => opt(l)).join('') : '') + opt('Otra', ba ? 'Otra (escribila)' : 'Escribila abajo');
-    if (!ba) $('i_loc').value = 'Otra';
+    const p = $('i_prov').value, ba = p === 'Buenos Aires', todas = (LOC && LOC[p]) || [];
+    const cerca = ba ? LOCALIDADES_BA : [];
+    const resto = todas.filter((l) => !cerca.includes(l));
+    $('i_loc').innerHTML = opt('', 'Elegí la localidad') +
+      (cerca.length ? '<optgroup label="Zona oeste">' + cerca.map((l) => opt(l)).join('') + '</optgroup>' : '') +
+      (resto.length ? '<optgroup label="' + (cerca.length ? 'Todas' : p) + '">' + resto.map((l) => opt(l)).join('') + '</optgroup>' : '') +
+      opt('Otra', 'No está en la lista (escribila)');
+    if (!cerca.length && !resto.length) $('i_loc').value = 'Otra';
     otra();
   }
   function otra() { $('i_loc_otra').hidden = $('i_loc').value !== 'Otra'; }
@@ -488,7 +496,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
   const TARIFA = {
     // Caución: premio / ((alquiler + expensas) × meses), por compañía, plazo y forma de pago. Sin dato = "a cotizar".
     caucion: {
-      'BBVA': { 36: { 'Contado': 0.042426, '3 cuotas': 0.049913, '6 cuotas': 0.064888 } },
+      'BBVA': Object.fromEntries([12, 24, 36].map((m) => [m, { 'Contado': 0.04243, '3 cuotas': 0.0499, '6 cuotas': 0.06488 }])), // igual % en los 3 plazos (cotizado 28/12)
       'Mercantil Andina': {
         12: { 'Contado': 0.06667, '3 cuotas': 0.08324, '6 cuotas': 0.08324, '9 cuotas': 0.08324 },
         24: { 'Contado': 0.05, '3 cuotas': 0.06243, '6 cuotas': 0.06243, '9 cuotas': 0.06243 },
