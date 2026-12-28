@@ -45,6 +45,7 @@ figure img{width:100%;max-width:300px;border-radius:18px;border:6px solid #fff;b
 figcaption{font-size:13px;color:var(--gris);margin-top:6px}
 .est{display:inline-block;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:700}
 .e1{background:#fef3c7;color:#92400e}.e2{background:#dbeafe;color:#1e40af}.e3{background:#dcfce7;color:#166534}.e4{background:#f3f4f6;color:#6b7280}
+.tab{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}.tab td,.tab th{padding:9px 8px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top}.tab th{background:var(--lila);color:#4c1d95;font-size:13px;text-transform:uppercase;letter-spacing:.05em}.tab td:first-child{white-space:nowrap;width:1%}
 footer{text-align:center;color:var(--gris);font-size:13px;padding:20px}
 </style>
 </head>
@@ -59,7 +60,7 @@ footer{text-align:center;color:var(--gris);font-size:13px;padding:20px}
 
 <main>
 <nav>
-  <a href="#instalar">📲 Instalar</a><a href="#entrar">🔑 Entrar</a><a href="#cotizar">💰 Cotizar</a><a href="#emitir">✅ Emitir</a><a href="#clave">🔒 Clave</a>
+  <a href="#instalar">📲 Instalar</a><a href="#entrar">🔑 Entrar</a><a href="#datos">📝 Qué datos poner</a><a href="#cotizar">💰 Cotizar</a><a href="#emitir">✅ Emitir</a><a href="#clave">🔒 Clave</a>
 </nav>
 
 <section id="instalar">
@@ -103,6 +104,24 @@ footer{text-align:center;color:var(--gris);font-size:13px;padding:20px}
     </div>
   </div>
   <figure><img src="1-ingreso.jpg" alt="Pantalla para entrar con el N.º y la clave" loading="lazy"><figcaption>Entrar con el N.º y la clave del equipo</figcaption></figure>
+</section>
+
+<section id="datos">
+  <span class="et">Antes de empezar</span>
+  <h2>📝 Qué datos poner</h2>
+  <p>Ninguno es obligatorio, pero con más datos la cotización sale más exacta. Tené a mano:</p>
+  <table class="tab">
+    <tr><th colspan="2">Para cotizar</th></tr>
+    <tr><td>👤 <b>Inquilino</b></td><td>Nombre y apellido, CUIT o CUIL, ingreso mensual neto y el de quienes viven con él</td></tr>
+    <tr><td>🏠 <b>Inmueble</b></td><td>Domicilio, provincia y localidad, metros cuadrados cubiertos, tipo de vivienda y calidad</td></tr>
+    <tr><td>📄 <b>Contrato</b></td><td>Valor inicial del alquiler por mes, plazo (12, 24 o 36 meses) y expensas si las quieren asegurar</td></tr>
+    <tr><td>🔑 <b>Propietario</b></td><td>Nombre y apellido y CUIT</td></tr>
+    <tr><th colspan="2">Para emitir (cuando se hace)</th></tr>
+    <tr><td>📄 <b>Contrato</b></td><td>Contrato firmado o precontrato</td></tr>
+    <tr><td>🪪 <b>DNI</b></td><td>Del inquilino y del propietario, frente y dorso (foto o PDF)</td></tr>
+    <tr><td>🧾 <b>Ingresos</b></td><td>Últimos recibos de sueldo (o constancia de ingresos) del inquilino y cohabitantes</td></tr>
+  </table>
+  <div class="nota">💡 Si no tenés algún dato, enviá igual: te lo pedimos después.</div>
 </section>
 
 <section id="cotizar">
