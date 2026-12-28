@@ -95,6 +95,7 @@ textarea{min-height:76px;resize:vertical}
 .bloque-aval.on{display:block}
 .suma{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px;color:#065f46}.suma b{font-size:18px}.suma small{display:block;font-size:12.5px;color:#047857;margin-top:4px}
 .costos{border:2px solid #8A2BE2;border-radius:16px;padding:14px;margin-top:18px;background:#faf5ff}.costos h3{margin:0 0 8px;font-size:16px}.costos .fila{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #e9d5ff;font-size:14px}.costos .fila span{text-align:right}.avisoc{background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:13px;color:#7c2d12}
+.costos .tit{font-weight:700;margin:14px 0 6px;font-size:15px}.costos .tit small{font-weight:400;color:#6b21a8;margin-left:6px}.opcs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opc{display:block;border:2px solid #e9d5ff;border-radius:14px;padding:12px;background:#fff;cursor:pointer;font-size:13.5px}.opc input{position:absolute;opacity:0;pointer-events:none}.opc>b{display:block;font-size:15px;margin-bottom:6px}.opc .pr{display:block;margin:4px 0}.opc .elegir{display:block;margin-top:8px;font-size:12.5px;color:#7c3aed;font-weight:600}.opc.on{border-color:#8A2BE2;background:#f3e8ff;box-shadow:0 0 0 3px #e9d5ff}.opc.on .elegir{color:#15803d}
 .nota{background:var(--lila);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#4c1d95;margin-top:14px}
 
 .resumen{border:2px solid var(--linea);border-radius:16px;padding:6px 14px;margin-top:12px;font-size:14px}
@@ -342,6 +343,8 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
       </select>
       <div id="suma" class="suma" hidden></div>
       <input type="hidden" id="suma_h" name="Suma asegurada edificio (estimada)">
+      <label for="i_suma_otra">¿Querés asegurar otra suma? <span class="op">(opcional)</span></label>
+      <div class="pesos"><span>$</span><input id="i_suma_otra" name="Suma de incendio elegida por la inmobiliaria" class="plata" inputmode="numeric" placeholder="Dejalo vacío para usar la sugerida"></div>
       <div id="medidor" class="medidor" role="status"></div>
       <div id="contactar" class="contactar" hidden>
         <b>⚠️ El alquiler supera el 25 % de los ingresos.</b>
@@ -365,13 +368,14 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
         <button type="button" class="mas" id="mas">+ Agregar otro ítem</button></div>
 
       <div id="costos" class="costos" hidden>
-        <h3>💰 Costo estimado de los seguros</h3>
+        <h3>💰 Costo estimado</h3>
         <div id="cs_caucion"></div>
         <div id="cs_incendio"></div>
         <div class="fila"><b>RC del propietario</b><span>A cotizar</span></div>
         <p class="avisoc"><b>⚠️ Cotizar no significa aceptar el riesgo.</b> Son valores estimados: la aseguradora debe analizar cada caso. Te respondemos y en ese momento te pedimos la documentación para hacer las pólizas.</p>
       </div>
-      <input type="hidden" id="cs_h" name="Costo estimado mostrado">
+      <input type="hidden" id="el_caucion" name="Caución elegida">
+      <input type="hidden" id="el_incendio" name="Incendio elegido">
 
       <h2 class="sec"><i>4</i>Propietario</h2>
       <div class="g2">
@@ -473,7 +477,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
     if (!m2 || !vm2) { b.hidden = true; $('suma_h').value = ''; costos(); return; }
     const total = Math.round(m2 * vm2 * z / 1000) * 1000, porM2 = Math.round(vm2 * z);
     b.hidden = false;
-    b.innerHTML = `🏠 Suma asegurada del edificio: <b>$ ${pesos(total)}</b><small>${pesos(m2)} m² × $ ${pesos(porM2)} por m² · valor de reconstrucción a ${VALORES_AL}</small>`;
+    b.innerHTML = `🏠 Suma sugerida del edificio: <b>$ ${pesos(total)}</b><small>${pesos(m2)} m² × $ ${pesos(porM2)} por m² · valor de reconstrucción a ${VALORES_AL}</small>`;
     $('suma_h').value = '$ ' + pesos(total);
     costos();
   }
@@ -482,37 +486,61 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
 
   // Costos estimados. Para actualizar las tasas, cambiar solo TARIFA.
   const TARIFA = {
-    // Caución: premio / ((alquiler + expensas) × meses), por plazo y forma de pago. Plazo sin dato = "a cotizar".
-    caucion: { 36: { contado: 0.042426, c3: 0.049913, c6: 0.064888 } },
-    incendio: 0.0009573,                              // premio anual incendio + RC linderos / suma edificio
-    incendioMin: 20000000, incendioMax: 1200000000, incendioCuotas: 10
+    // Caución: premio / ((alquiler + expensas) × meses), por compañía, plazo y forma de pago. Sin dato = "a cotizar".
+    caucion: {
+      'BBVA': { 36: { 'Contado': 0.042426, '3 cuotas': 0.049913, '6 cuotas': 0.064888 } },
+      'Mercantil Andina': {
+        12: { 'Contado': 0.06667, '3 cuotas': 0.08324, '6 cuotas': 0.08324, '9 cuotas': 0.08324 },
+        24: { 'Contado': 0.05, '3 cuotas': 0.06243, '6 cuotas': 0.06243, '9 cuotas': 0.06243 },
+        36: { 'Contado': 0.04445, '3 cuotas': 0.0555, '6 cuotas': 0.0555, '9 cuotas': 0.0555 } }
+    },
+    // Incendio + RC linderos (RC = 30 % de la suma de incendio), premio anual / suma. null = "a cotizar".
+    incendio: { 'Primer riesgo absoluto': 0.0009573, 'A prorrata': null },
+    incendioMin: 20000000, incendioMax: 1200000000, incendioCuotas: 10, rcLinderos: 0.3
   };
+  const elegido = { caucion: '', incendio: '' };
+  const $p = (n) => '$&nbsp;' + pesos(n);
+  function tarjeta(grupo, nombre, cuerpo) {
+    const on = elegido[grupo] === nombre;
+    return `<label class="opc${on ? ' on' : ''}"><input type="radio" name="r_${grupo}" value="${nombre}"${on ? ' checked' : ''}><b>${nombre}</b>${cuerpo}<span class="elegir">${on ? '✓ Elegida' : 'Tocá para elegir'}</span></label>`;
+  }
   function costos() {
     const alq = num($('c_valor').value) + ($('x_exp').checked ? num($('x_exp_m').value) : 0), meses = Number($('c_plazo').value);
-    const sumaEd = num($('suma_h').value), box = $('costos'), txt = [];
-    let html = '';
+    const sug = num($('suma_h').value), otra = num($('i_suma_otra').value), box = $('costos');
+    let hay = false, html = '';
     if (alq && meses) {
-      const t = TARIFA.caucion[meses];
-      if (t) {
-        const sa = alq * meses, v = (k) => Math.round(sa * t[k]);
-        html = `<div class="fila"><b>Caución de alquiler</b><span>Contado <b>$&nbsp;${pesos(v('contado'))}</b><br>3 cuotas de $&nbsp;${pesos(Math.round(v('c3') / 3))}<br>6 cuotas de $&nbsp;${pesos(Math.round(v('c6') / 6))}</span></div>`;
-        txt.push(`Caución ${meses} m: contado $ ${pesos(v('contado'))} / 3 cuotas total $ ${pesos(v('c3'))} / 6 cuotas total $ ${pesos(v('c6'))}`);
-      } else {
-        html = `<div class="fila"><b>Caución de alquiler</b><span>A cotizar</span></div>`;
-        txt.push(`Caución ${meses} m: a cotizar`);
-      }
+      hay = true;
+      html = '<p class="tit">🔑 Caución de alquiler · ' + meses + ' meses <small>elegí una</small></p><div class="opcs">' +
+        Object.keys(TARIFA.caucion).map((cia) => {
+          const t = TARIFA.caucion[cia][meses], sa = alq * meses;
+          const cuerpo = t ? Object.keys(t).map((k) => { const tot = Math.round(sa * t[k]), n = parseInt(k, 10) || 1;
+            return `<span class="pr">${k === 'Contado' ? 'Contado' : k + ' de'} <b>${$p(Math.round(tot / n))}</b></span>`; }).join('') : '<span class="pr">A cotizar</span>';
+          return tarjeta('caucion', cia, cuerpo);
+        }).join('') + '</div>';
     }
     $('cs_caucion').innerHTML = html; html = '';
-    if (sumaEd) {
-      const sa = Math.min(Math.max(sumaEd, TARIFA.incendioMin), TARIFA.incendioMax), anual = Math.round(sa * TARIFA.incendio);
-      html = `<div class="fila"><b>Incendio + RC linderos</b><span>Anual <b>$&nbsp;${pesos(anual)}</b><br>o ${TARIFA.incendioCuotas} cuotas de $&nbsp;${pesos(Math.round(anual / TARIFA.incendioCuotas))}</span></div>`;
-      txt.push(`Incendio: anual $ ${pesos(anual)}`);
+    if (sug || otra) {
+      hay = true;
+      const sumas = []; if (sug) sumas.push(['Suma sugerida', sug]); if (otra) sumas.push(['Tu suma', otra]);
+      html = '<p class="tit">🔥 Incendio + RC linderos · anual <small>elegí una</small></p><div class="opcs">' +
+        Object.keys(TARIFA.incendio).map((mod) => {
+          const tasa = TARIFA.incendio[mod];
+          const cuerpo = sumas.map(([et, sa]) => {
+            const s2 = Math.min(Math.max(sa, TARIFA.incendioMin), TARIFA.incendioMax);
+            const pre = tasa ? `<b>${$p(Math.round(s2 * tasa))}</b> o ${TARIFA.incendioCuotas} cuotas de ${$p(Math.round(s2 * tasa / TARIFA.incendioCuotas))}` : 'A cotizar';
+            return `<span class="pr"><small>${et}: ${$p(sa)} · RC ${$p(Math.round(sa * TARIFA.rcLinderos))}</small><br>${pre}</span>`;
+          }).join('');
+          return tarjeta('incendio', mod, cuerpo);
+        }).join('') + '</div>';
     }
     $('cs_incendio').innerHTML = html;
-    box.hidden = !txt.length; $('cs_h').value = txt.join(' | ');
+    box.hidden = !hay;
+    const resumen = (grupo) => { const l = box.querySelector(`input[name=r_${grupo}]:checked`); return l ? l.closest('.opc').innerText.replace(/\s*(✓ Elegida|Tocá para elegir)\s*$/, '').replace(/\s+/g, ' ').trim() : ''; };
+    $('el_caucion').value = resumen('caucion'); $('el_incendio').value = resumen('incendio');
   }
+  $('costos').addEventListener('change', (e) => { const r = e.target; if (r.name && r.name.startsWith('r_')) { elegido[r.name.slice(2)] = r.value; costos(); } });
   ['c_plazo', 'i_tipo', 'i_prov', 'x_exp'].forEach((i) => $(i).addEventListener('change', costos));
-  f.addEventListener('input', costos);
+  f.addEventListener('input', (e) => { if (!e.target.name || !e.target.name.startsWith('r_')) costos(); });
 
   function medir() {
     const alq = num($('c_valor').value) + ($('x_exp').checked ? num($('x_exp_m').value) : 0);
