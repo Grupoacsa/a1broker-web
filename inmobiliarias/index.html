@@ -96,6 +96,14 @@ textarea{min-height:76px;resize:vertical}
 .suma{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px;color:#065f46}.suma b{font-size:18px}.suma small{display:block;font-size:12.5px;color:#047857;margin-top:4px}
 .costos{border:2px solid #8A2BE2;border-radius:16px;padding:14px;margin-top:18px;background:#faf5ff}.costos h3{margin:0 0 8px;font-size:16px}.costos .fila{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #e9d5ff;font-size:14px}.costos .fila span{text-align:right}.avisoc{background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:13px;color:#7c2d12}
 .costos .tit{font-weight:700;margin:14px 0 6px;font-size:15px}.costos .tit small{font-weight:400;color:#6b21a8;margin-left:6px}.opcs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opc{display:block;border:2px solid #e9d5ff;border-radius:14px;padding:12px;background:#fff;cursor:pointer;font-size:13.5px}.opc input{position:absolute;opacity:0;pointer-events:none}.opc>b{display:block;font-size:15px;margin-bottom:6px}.opc .pr{display:block;margin:4px 0}.opc .elegir{display:block;margin-top:8px;font-size:12.5px;color:#7c3aed;font-weight:600}.opc.on{border-color:#8A2BE2;background:#f3e8ff;box-shadow:0 0 0 3px #e9d5ff}.opc.on .elegir{color:#15803d}
+.q-cot{background:var(--violeta)!important;color:#fff!important;border-color:var(--violeta)!important}
+.cot-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.cot-top h2{margin:0}.btn.chico{padding:8px 12px;font-size:13px;width:auto;flex:0 0 auto}
+.cuenta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.cuenta span{background:#f3e8ff;border-radius:999px;padding:6px 10px;font-size:12.5px}.cuenta b{font-size:14px}
+.buscar{display:flex;gap:8px;margin-bottom:8px}.buscar input{flex:1;margin:0}.buscar .btn{width:auto;flex:0 0 auto;margin:0}
+.cot{border:2px solid #e9d5ff;border-radius:14px;padding:12px;margin:10px 0;background:#fff}.cot .l1{display:flex;justify-content:space-between;gap:8px;font-weight:700}.cot .l2{font-size:13px;color:#555;margin:4px 0 8px}
+.est{border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;white-space:nowrap}.est.Cotizada{background:#fef3c7;color:#92400e}.est.Para{background:#dbeafe;color:#1e40af}.est.Emitida{background:#dcfce7;color:#166534}.est.No{background:#f3f4f6;color:#6b7280}
+.cot .btn{margin:0;padding:10px}.em-t{margin:10px 0 4px}.em-res{background:#faf5ff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6;margin:8px 0}.btn.grande{width:100%;margin-top:12px}
+.cot-n{font-size:18px;font-weight:700;color:var(--violeta)}
 .nota{background:var(--lila);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#4c1d95;margin-top:14px}
 
 .resumen{border:2px solid var(--linea);border-radius:16px;padding:6px 14px;margin-top:12px;font-size:14px}
@@ -266,7 +274,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
       </div>
     </div>
   </div>
-  <div class="quien" id="quien" hidden><span>🏢 <b id="q_inmo"></b> · N.º <b id="q_num"></b><br>👤 Carga: <b id="q_miembro"></b></span><span class="q-bot"><button type="button" id="q_clave">🔑 Cambiar clave</button><button type="button" id="q_cambiar">Cambiar usuario</button></span></div>
+  <div class="quien" id="quien" hidden><span>🏢 <b id="q_inmo"></b> · N.º <b id="q_num"></b><br>👤 Carga: <b id="q_miembro"></b></span><span class="q-bot"><button type="button" id="q_cot" class="q-cot">📂 Mis cotizaciones</button><button type="button" id="q_clave">🔑 Cambiar clave</button><button type="button" id="q_cambiar">Cambiar usuario</button></span></div>
   <div class="card" id="panel-clave" hidden>
     <form id="f-clave" class="cuerpo" novalidate style="padding-top:16px">
       <h2 class="t-ing">Cambiar la clave del equipo</h2>
@@ -280,6 +288,28 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
       <div class="nota" id="c_ok" hidden>✅ Clave cambiada. Pasale la clave nueva a tu equipo.</div>
       <div class="nav"><button type="button" class="btn ant" id="c_cerrar">Cerrar</button><button type="submit" class="btn sig" id="c_btn">Cambiar clave</button></div>
     </form>
+  </div>
+  <div class="card" id="panel-cot" hidden>
+    <div class="cuerpo" style="padding-top:16px">
+      <div class="cot-top"><h2 class="t-ing">📂 Mis cotizaciones</h2><button type="button" class="btn ant chico" id="cot_cerrar">✕ Cerrar</button></div>
+      <div class="cuenta" id="cot_cuenta"></div>
+      <form id="f-buscar" class="buscar" novalidate><input id="cot_q" placeholder="Buscá por apellido, CUIL, dirección o N.º" autocomplete="off"><button type="submit" class="btn sig">Buscar</button></form>
+      <p class="error" id="cot_err" role="alert"></p>
+      <div id="cot_lista"></div>
+      <div id="cot_emitir" hidden>
+        <button type="button" class="link" id="em_volver">← Volver a la lista</button>
+        <h3 class="em-t">✅ Emitir la cotización <span id="em_id"></span></h3>
+        <p class="ayuda">Ya tenemos todos los datos que cargaste. <b>Solo falta lo de abajo.</b> Si no tenés algo, enviá igual.</p>
+        <div class="em-res" id="em_res"></div>
+        <label class="subir" for="em_contrato"><b>📄 Contrato firmado</b><span id="n_em_contrato">Tocá para elegir (PDF o foto)</span><input id="em_contrato" type="file" accept=".pdf,.doc,.docx,image/*"></label>
+        <label class="subir" for="em_dni"><b>🪪 DNI del inquilino y del propietario</b><span id="n_em_dni">Frente y dorso, podés elegir varios</span><input id="em_dni" type="file" accept=".pdf,image/*" multiple></label>
+        <label class="subir" for="em_recibos"><b>🧾 Recibos de sueldo</b><span id="n_em_recibos">Solo si no los mandaste antes</span><input id="em_recibos" type="file" accept=".pdf,image/*" multiple></label>
+        <label for="em_nota">¿Algo más que tengamos que saber? <span class="op">(opcional)</span></label><textarea id="em_nota" rows="2"></textarea>
+        <p class="error" id="em_err" role="alert"></p>
+        <div class="nota" id="em_ok" hidden>✅ ¡Listo! Pedido de emisión enviado. Te avisamos cuando esté la póliza.</div>
+        <button type="button" class="btn sig grande" id="em_btn">Enviar para emitir</button>
+      </div>
+    </div>
   </div>
   <div class="card modo on" id="modo-carga">
     <form id="f" class="cuerpo" action="https://formsubmit.co/comercial@a1broker.com.ar" method="POST" enctype="multipart/form-data" novalidate autocomplete="on">
@@ -401,6 +431,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
     <div class="listo" id="listo">
       <div class="tick">✓</div>
       <h2>¡Listo, lo recibimos!</h2>
+      <p class="cot-n" id="listo_id" hidden></p>
       <p>Te respondemos por WhatsApp con la cotización.</p>
       <div class="acciones">
         <a class="btn wa" href="https://wa.me/5491133258129" target="_blank" rel="noopener">Escribirnos por WhatsApp</a>
@@ -725,6 +756,7 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
       const r = await llamar({ accion: 'cargar', num: eq.num, clave: eq.clave, miembro: eq.miembro, datos, archivos });
       if (!r.ok) throw new Error(r.error);
       evento('carga_alquiler_enviada', { numero: eq.num });
+      if (r.id) { $('listo_id').hidden = false; $('listo_id').textContent = 'N.º de cotización: ' + r.id; }
       f.hidden = true; $('listo').classList.add('on'); $('listo').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (err) {
       f.querySelectorAll('.plata').forEach((el) => { el.value = el.value.replace(/^\$ /, ''); });
@@ -734,6 +766,52 @@ footer img{height:28px;vertical-align:middle;margin-right:6px}
       er.innerHTML = 'No se pudo enviar. Probá de nuevo o <a target="_blank" rel="noopener" href="https://wa.me/' + WHATSAPP + '">escribinos por WhatsApp</a>.'; er.classList.add('on');
     }
   };
+
+  // ---------- Mis cotizaciones: buscar y pedir la emisión sin volver a cargar nada ----------
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let emId = '';
+  async function listar() {
+    const eq = leer(); errorEn('cot_err', ''); $('cot_lista').innerHTML = '<p class="ayuda">Buscando…</p>';
+    try {
+      const r = await llamar({ accion: 'cotizaciones', num: eq.num, clave: eq.clave, q: $('cot_q').value });
+      if (!r.ok) throw new Error(r.error);
+      $('cot_cuenta').innerHTML = `<span>Total <b>${r.total}</b></span>` + Object.entries(r.cuenta).map(([k, v]) => `<span>${esc(k)} <b>${v}</b></span>`).join('');
+      $('cot_lista').innerHTML = r.lista.length ? r.lista.map((c) => `<div class="cot"><div class="l1"><span>${esc(c.inquilino || 'Sin inquilino')}</span><span class="est ${esc(c.estado.split(' ')[0])}">${esc(c.estado)}</span></div>
+        <div class="l2">${esc(c.domicilio || 'Sin domicilio')}${c.localidad ? ', ' + esc(c.localidad) : ''} · ${esc(c.fecha)} · N.º ${esc(c.id)}</div>
+        ${c.estado === 'Cotizada' ? `<button type="button" class="btn sig" data-emitir="${esc(c.id)}">✅ Se hace: pedir emisión</button>` : ''}</div>`).join('') : '<p class="ayuda">No encontramos cotizaciones con ese dato.</p>';
+    } catch (err) { $('cot_lista').innerHTML = ''; errorEn('cot_err', err.message === 'clave' ? 'La clave del equipo cambió. Tocá «Cambiar usuario».' : 'No se pudo buscar. Probá de nuevo.'); }
+  }
+  function verCot(si) { $('panel-cot').hidden = !si; $('modo-carga').hidden = si; if (si) { $('cot_emitir').hidden = true; $('cot_lista').hidden = false; $('f-buscar').hidden = false; listar(); $('panel-cot').scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  $('q_cot').addEventListener('click', () => verCot(true));
+  $('cot_cerrar').addEventListener('click', () => verCot(false));
+  $('f-buscar').addEventListener('submit', (e) => { e.preventDefault(); listar(); });
+  $('cot_lista').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-emitir]'); if (!b) return;
+    emId = b.dataset.emitir; const eq = leer();
+    b.disabled = true; b.textContent = 'Abriendo…';
+    try {
+      const r = await llamar({ accion: 'traer', num: eq.num, clave: eq.clave, id: emId });
+      if (!r.ok) throw new Error(r.error);
+      const d = r.datos, k = ['Inquilino', 'CUIT/CUIL inquilino', 'Domicilio del riesgo', 'Localidad', 'Propietario', 'Caución elegida', 'Incendio elegido', 'Suma asegurada edificio (estimada)', 'Suma de incendio elegida por la inmobiliaria'];
+      $('em_res').innerHTML = k.filter((x) => d[x]).map((x) => `<b>${esc(x)}:</b> ${esc(d[x])}`).join('<br>') || 'Sin datos';
+      $('em_id').textContent = emId; $('cot_lista').hidden = true; $('f-buscar').hidden = true; $('cot_emitir').hidden = false;
+      $('em_ok').hidden = true; errorEn('em_err', ''); $('em_btn').hidden = false; $('em_btn').disabled = false; $('em_btn').textContent = 'Enviar para emitir';
+      ['em_contrato', 'em_dni', 'em_recibos'].forEach((i) => { $(i).value = ''; $('n_' + i).textContent = $('n_' + i).dataset.t || $('n_' + i).textContent; $(i).closest('.subir').classList.remove('con'); }); $('em_nota').value = '';
+    } catch (err) { b.disabled = false; b.textContent = '✅ Se hace: pedir emisión'; errorEn('cot_err', 'No se pudo abrir. Probá de nuevo.'); }
+  });
+  ['em_contrato', 'em_dni', 'em_recibos'].forEach((i) => { const n = $('n_' + i); n.dataset.t = n.textContent; $(i).addEventListener('change', () => { const fs = [...$(i).files]; if (fs.length) { n.textContent = '✓ ' + fs.map((x) => x.name).join(', '); $(i).closest('.subir').classList.add('con'); } }); });
+  $('em_volver').addEventListener('click', () => { $('cot_emitir').hidden = true; $('cot_lista').hidden = false; $('f-buscar').hidden = false; listar(); });
+  $('em_btn').addEventListener('click', async () => {
+    const eq = leer(), b = $('em_btn'); b.disabled = true; b.textContent = 'Enviando…'; errorEn('em_err', '');
+    try {
+      const archivos = [];
+      for (const [id, grupo] of [['em_contrato', 'Contrato'], ['em_dni', 'DNI'], ['em_recibos', 'Recibo']]) for (const x of $(id).files) archivos.push({ grupo, nombre: x.name, tipo: x.type, base64: await aBase64(x) });
+      const r = await llamar({ accion: 'emitir', num: eq.num, clave: eq.clave, miembro: eq.miembro, id: emId, datos: { 'Nota para emitir': $('em_nota').value.trim() }, archivos });
+      if (!r.ok) throw new Error(r.error);
+      evento('pedido_emision', { numero: eq.num });
+      $('em_ok').hidden = false; b.hidden = true;
+    } catch (err) { b.disabled = false; b.textContent = 'Enviar para emitir'; errorEn('em_err', 'No se pudo enviar. Probá de nuevo.'); }
+  });
   mostrar();
 })();
 </script>
